@@ -1,5 +1,7 @@
 # Daily Brew Assignment
 
+GitHub repository: https://github.com/aayushibhanushali62/daily-brew-internship
+
 This submission implements **mandatory Part B** and **Part C** (the support “Where is my order?” tool).
 
 ## Run in under 5 minutes
