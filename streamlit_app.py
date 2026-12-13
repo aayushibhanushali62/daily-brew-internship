@@ -1,4 +1,5 @@
 import sqlite3
+from html import escape
 
 import pandas as pd
 import streamlit as st
@@ -94,6 +95,69 @@ st.markdown(
         border-color: var(--brew-border) !important;
         border-radius: 16px !important;
         box-shadow: 0 4px 14px #253c2d0b;
+    }
+    [data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stExpander"]) {
+        border-left: 4px solid #71934f !important;
+        margin: 10px 0;
+        transition: box-shadow .18s ease, transform .18s ease;
+    }
+    [data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stExpander"]):hover {
+        box-shadow: 0 9px 24px #253c2d16;
+        transform: translateY(-1px);
+    }
+    [data-testid="stExpander"] {
+        border: 1px solid #e8e5d9 !important;
+        border-radius: 11px !important;
+        background: #faf9f3 !important;
+    }
+    [data-testid="stExpander"] summary:hover {
+        color: var(--brew-green) !important;
+    }
+    .ticket-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 2px 0 8px;
+    }
+    .ticket-number {
+        color: var(--brew-green);
+        font-weight: 750;
+        font-size: 17px;
+        letter-spacing: .01em;
+    }
+    .ticket-chip {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 4px 9px;
+        font: 600 11px/1.2 Arial, sans-serif;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+    .channel-chip {
+        color: #53665a;
+        background: #edf0e7;
+    }
+    .status-open {
+        color: #15583b;
+        background: #e0f0df;
+    }
+    .status-closed {
+        color: #59645d;
+        background: #eceee9;
+    }
+    .ticket-subline {
+        color: var(--brew-muted);
+        font: 13px/1.5 Arial, sans-serif;
+        margin: 0 0 8px;
+    }
+    .ticket-flags {
+        color: #8a4823;
+        background: #f8e9d8;
+        border-radius: 8px;
+        padding: 7px 10px;
+        margin: 6px 0 10px;
+        font: 600 12px/1.4 Arial, sans-serif;
     }
     [data-testid="stTabs"] button[role="tab"] {
         color: var(--brew-muted) !important;
@@ -303,13 +367,33 @@ with inbox_tab:
 
             with st.container(border=True):
                 st.markdown(
-                    f"**{ticket['ticket_id']}** &nbsp; · &nbsp; "
-                    f"{ticket['channel']} &nbsp; · &nbsp; **{ticket['status'].title()}**"
+                    '<div class="ticket-heading">'
+                    '<span class="ticket-number">{}</span>'
+                    '<span class="ticket-chip channel-chip">{}</span>'
+                    '<span class="ticket-chip status-{}">{}</span>'
+                    '</div>'.format(
+                        escape(str(ticket["ticket_id"])),
+                        escape(str(ticket["channel"])),
+                        "open" if ticket["status"].lower() == "open" else "closed",
+                        escape(str(ticket["status"].title())),
+                    ),
+                    unsafe_allow_html=True,
                 )
-                st.caption(
-                    "{} · {}".format(phone, flag_text)
+                st.markdown(
+                    '<div class="ticket-subline">Customer phone: {}</div>'.format(
+                        escape(str(phone))
+                    ),
+                    unsafe_allow_html=True,
                 )
+                if flags:
+                    st.markdown(
+                        '<div class="ticket-flags">⚑ {}</div>'.format(
+                            escape(flag_text)
+                        ),
+                        unsafe_allow_html=True,
+                    )
                 with st.expander(ticket["message"] or "Open ticket details"):
+                    st.markdown("**Latest order**")
                     st.caption(latest_text)
                     previous_reply = latest_logged_reply(ticket["ticket_id"])
                     if previous_reply:
