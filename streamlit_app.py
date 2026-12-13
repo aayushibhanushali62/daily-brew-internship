@@ -6,6 +6,8 @@ import streamlit as st
 
 from support_tool import (
     DB_PATH,
+    filter_tickets,
+    log_reply,
     open_ticket_counts,
     shipped_over_7_days,
     suggested_reply,
@@ -47,6 +49,24 @@ def load_orders():
 def load_tickets():
     with sqlite3.connect(DB_PATH) as connection:
         return pd.read_sql_query("SELECT * FROM tickets", connection)
+
+
+def latest_logged_reply(ticket_id):
+    with sqlite3.connect(DB_PATH) as connection:
+        connection.execute(
+            """CREATE TABLE IF NOT EXISTS reply_log (
+                reply_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ticket_id TEXT NOT NULL,
+                body TEXT NOT NULL,
+                logged_at TEXT NOT NULL
+            )"""
+        )
+        row = connection.execute(
+            """SELECT body, logged_at FROM reply_log
+               WHERE ticket_id = ? ORDER BY reply_id DESC LIMIT 1""",
+            (ticket_id,),
+        ).fetchone()
+    return row
 
 
 def search_orders(orders, query):
@@ -91,21 +111,43 @@ st.markdown(
 )
 st.title("Support orders")
 
-query = st.text_input(
-    "Search by phone number, order ID, or AWB",
-    placeholder="9876500011",
-)
+with st.form("support_search"):
+    st.text_input(
+        "Search orders and tickets",
+        placeholder="Phone, order ID, AWB, ticket ID, or ticket text",
+        key="support_search_query",
+    )
+    st.form_submit_button("Search")
+
+query = st.session_state.get("support_search_query", "")
 
 order_results = search_orders(orders, query)
 
 st.subheader("Open tickets")
-open_tickets = tickets[tickets["status"].str.lower() == "open"].copy()
-counts = open_ticket_counts(open_tickets.to_dict("records"))
+all_ticket_rows = tickets.to_dict("records")
+related_phones = (
+    order_results["customer_phone"].astype(str).unique().tolist()
+    if query.strip() else []
+)
+ticket_results = filter_tickets(
+    all_ticket_rows,
+    query=query,
+    related_phones=related_phones,
+)
+counts = open_ticket_counts([
+    ticket for ticket in all_ticket_rows
+    if ticket["status"].lower() == "open"
+])
 
-if open_tickets.empty:
-    st.info("No open tickets.")
+if not ticket_results:
+    st.info("No matching tickets. Search by ticket ID, customer phone, or words from the ticket message.")
 else:
-    for ticket in open_tickets.to_dict("records"):
+    st.caption("{} matching ticket(s)".format(len(ticket_results)))
+    page_size = 25
+    page_count = (len(ticket_results) + page_size - 1) // page_size
+    page = st.selectbox("Ticket page", range(1, page_count + 1))
+    start = (page - 1) * page_size
+    for ticket in ticket_results[start:start + page_size]:
         phone = ticket["customer_phone"]
         customer_orders = orders[
             orders["customer_phone"].astype(str) == str(phone)
@@ -138,15 +180,33 @@ else:
 
         st.markdown(
             f"**{ticket['ticket_id']}** · {phone} · "
-            f"{ticket['channel']} · **{flag_text}**"
+            f"{ticket['channel']} · {ticket['status']} · **{flag_text}**"
         )
+        st.write(ticket["message"])
         st.caption(latest_text)
-        st.text_area(
-            "Suggested reply",
-            value=suggested_reply(latest),
-            height=90,
-            key="reply_" + ticket["ticket_id"],
-        )
+        previous_reply = latest_logged_reply(ticket["ticket_id"])
+        if previous_reply:
+            st.caption("Last locally logged reply: {}".format(previous_reply[0]))
+        if ticket["status"].lower() == "open":
+            with st.form("reply_form_" + ticket["ticket_id"]):
+                reply_text = st.text_area(
+                    "Edit suggested reply",
+                    value=suggested_reply(latest),
+                    height=90,
+                    key="reply_" + ticket["ticket_id"],
+                )
+                submitted = st.form_submit_button("Log reply (demo only)")
+            if submitted:
+                try:
+                    reply_id = log_reply(ticket["ticket_id"], reply_text)
+                except ValueError as exc:
+                    st.error(str(exc))
+                else:
+                    st.success(
+                        "Reply #{} recorded locally. It was not sent to the customer.".format(
+                            reply_id
+                        )
+                    )
 
 st.subheader("Customer orders")
 if order_results.empty:

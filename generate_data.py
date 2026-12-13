@@ -99,6 +99,14 @@ def write_sqlite():
         )"""
     )
     connection.execute(
+        """CREATE TABLE reply_log (
+            reply_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ticket_id TEXT NOT NULL,
+            body TEXT NOT NULL,
+            logged_at TEXT NOT NULL
+        )"""
+    )
+    connection.execute(
         "CREATE INDEX idx_orders_phone ON orders(customer_phone)"
     )
     connection.execute(

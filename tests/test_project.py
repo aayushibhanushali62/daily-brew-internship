@@ -70,6 +70,43 @@ class BrewBuddyTests(unittest.TestCase):
 
 
 class SupportToolTests(unittest.TestCase):
+    def test_ticket_search_matches_ticket_id_phone_and_message(self):
+        tickets = [
+            {
+                "ticket_id": "T501",
+                "customer_phone": "9876500011",
+                "message": "where is my order",
+                "status": "open",
+            },
+            {
+                "ticket_id": "T502",
+                "customer_phone": "9876500033",
+                "message": "refund please",
+                "status": "closed",
+            },
+        ]
+        self.assertEqual(len(support_tool.filter_tickets(tickets, "T501")), 1)
+        self.assertEqual(len(support_tool.filter_tickets(tickets, "refund")), 1)
+        self.assertEqual(len(support_tool.filter_tickets(tickets, "9876500011")), 1)
+        self.assertEqual(
+            len(support_tool.filter_tickets(tickets, related_phones=["9876500033"])),
+            1,
+        )
+
+    def test_logged_reply_is_persisted_locally(self):
+        with tempfile.TemporaryDirectory() as directory:
+            db_path = os.path.join(directory, "test.db")
+            reply_id = support_tool.log_reply("T501", "I am checking.", db_path)
+            connection = sqlite3.connect(db_path)
+            try:
+                row = connection.execute(
+                    "SELECT ticket_id, body FROM reply_log WHERE reply_id = ?",
+                    (reply_id,),
+                ).fetchone()
+            finally:
+                connection.close()
+        self.assertEqual(row, ("T501", "I am checking."))
+
     def test_pandas_timestamp_is_supported_by_parse_time(self):
         timestamp = pd.Timestamp("2026-11-20T10:12:00")
         parsed = support_tool.parse_time(timestamp)

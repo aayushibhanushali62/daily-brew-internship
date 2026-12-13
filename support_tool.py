@@ -126,6 +126,46 @@ def open_ticket_counts(tickets):
     return counts
 
 
+def filter_tickets(tickets, query="", related_phones=()):
+    query = str(query).strip().lower()
+    related_phones = {str(phone) for phone in related_phones}
+    if not query and not related_phones:
+        return [ticket for ticket in tickets if ticket["status"].lower() == "open"]
+    return [
+        ticket for ticket in tickets
+        if query and (
+            query in ticket["ticket_id"].lower()
+            or query in ticket["customer_phone"].lower()
+            or query in ticket["message"].lower()
+        )
+        or str(ticket["customer_phone"]) in related_phones
+    ]
+
+
+def log_reply(ticket_id, body, db_path=DB_PATH):
+    body = str(body).strip()
+    if not body:
+        raise ValueError("Reply cannot be empty.")
+    connection = sqlite3.connect(db_path)
+    try:
+        connection.execute(
+            """CREATE TABLE IF NOT EXISTS reply_log (
+                reply_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ticket_id TEXT NOT NULL,
+                body TEXT NOT NULL,
+                logged_at TEXT NOT NULL
+            )"""
+        )
+        cursor = connection.execute(
+            "INSERT INTO reply_log (ticket_id, body, logged_at) VALUES (?, ?, ?)",
+            (ticket_id, body, datetime.now().isoformat(timespec="seconds")),
+        )
+        connection.commit()
+        return cursor.lastrowid
+    finally:
+        connection.close()
+
+
 def ticket_rows():
     orders = read_orders()
     tickets = read_tickets()

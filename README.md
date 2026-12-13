@@ -46,6 +46,8 @@ The sample CSVs are expanded to 1,000 orders and 1,000 tickets. Search first mat
 - shipped more than 7 days ago and still not delivered;
 - customers with more than one open ticket.
 
+The Streamlit search also filters tickets by ticket ID, phone, or message text and includes tickets associated with a matching order. “Log reply (demo only)” persists the edited reply in SQLite for audit/demo purposes; it does not send an external email or WhatsApp message.
+
 ## Part B results
 
 Real numbers in `results_baseline.json` and `results_mine.json` are generated only when a provider is configured. They are not yet real measurements until the benchmark commands have been run with a valid key.
