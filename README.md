@@ -1,0 +1,76 @@
+# Daily Brew Assignment
+
+This submission implements **mandatory Part B** and **Part C** (the support “Where is my order?” tool).
+
+## Run in under 5 minutes
+
+Requirements: Python 3.10+.
+
+```bash
+python -m unittest discover -s tests -v
+python generate_data.py
+python support_tool.py
+streamlit run streamlit_app.py
+```
+
+Open `http://127.0.0.1:8501` for the Streamlit dashboard. The standalone HTTP fallback uses port `8000`. Search by phone, order ID, or AWB. CLI search:
+
+```bash
+python support_tool.py 9876500011
+python support_tool.py DB10231
+python support_tool.py DL883201
+```
+
+For Brew Buddy benchmarks, copy `.env.example` to `.env`, set `LLM_API_KEY`, and set the provider base URL/model. The support tool does not need an API key. Never commit `.env`.
+
+```bash
+python baseline.py
+python mine.py
+python benchmark.py
+```
+
+## How it works
+
+### Brew Buddy
+
+- `baseline.py` preserves the starter approach and sends all 20 KB entries.
+- `mine.py` retrieves the 3 keyword-relevant entries, skips order-status questions with a fixed response, and caches normalized near-duplicate questions.
+- `llm.py` supports any OpenAI-compatible chat completions endpoint.
+
+### Support tool
+
+The sample CSVs are expanded to 1,000 orders and 1,000 tickets. Search first matches order ID, phone, or AWB, then shows every order for that phone number newest first. Open-ticket reply text is editable in the web UI. It highlights:
+
+- shipped more than 7 days ago and still not delivered;
+- customers with more than one open ticket.
+
+## Part B results
+
+Real numbers in `results_baseline.json` and `results_mine.json` are generated only when a provider is configured. They are not yet real measurements until the benchmark commands have been run with a valid key.
+
+| Version | Avg input tokens | Avg output tokens | Estimated cost / 1,000 questions (₹) | Avg latency (s) | Good answers |
+|---|---:|---:|---:|---:|---:|
+| Baseline | Run `python baseline.py` | Run `python baseline.py` | Fill provider prices and run `python benchmark.py` | Run `python baseline.py` | Hand score 15 answers |
+| Mine | Run `python mine.py` | Run `python mine.py` | Fill provider prices and run `python benchmark.py` | Run `python mine.py` | Hand score 15 answers |
+
+Cost formula: `(avg input tokens × input price per million + avg output tokens × output price per million) × 1000 / 1,000,000 × INR conversion rate`. Enter the exact provider prices and the actual provider currency conversion used. For a configured OpenAI-compatible model, update this table from the JSON outputs.
+
+Measurement caveat: token counts come from `usage.prompt_tokens` and `usage.completion_tokens` in the provider response. `benchmark.py` must not be described as measured until the provider runs succeed.
+
+## 100,000-order search
+
+With 100 lakh = 100,000 orders, loading and linearly filtering CSV rows on every request would become slow. Use SQLite with indexes on `customer_phone`, `order_id`, and `awb`, plus an index on `(customer_phone, created_at DESC)` to return a customer's newest orders quickly. Search by IDs uses unique/covered lookups; otherwise a fast prefix search or full-text name search can be added.
+
+## Dubai-ready extension
+
+For a second country, keep country-specific config separate: delivery days, shipping thresholds, currency, tax, address validation, offer dates, and localized KB entries. Use entry metadata such as `country=UAE`, `language=en/ar`, and `active=true`, then filter retrieval by country/language instead of duplicating the entire knowledge base.
+
+## Visual reference
+
+The support interface is intentionally aligned with the warm, natural visual direction of Gutbasket:
+
+- cream page background with deep-green brand areas;
+- editorial serif headings paired with clean sans-serif controls;
+- rounded search and action controls;
+- restrained borders, soft cards, and low-contrast surfaces;
+- compact mobile layout with a horizontally scrollable order table.

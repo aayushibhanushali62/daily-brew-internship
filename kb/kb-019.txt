@@ -1,0 +1,3 @@
+id: kb-019
+topic: subscription
+text: Subscription pause or cancellation requests must be made before the next billing or dispatch date. Billing-specific changes require order or account details.

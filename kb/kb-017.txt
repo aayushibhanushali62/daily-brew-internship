@@ -1,0 +1,3 @@
+id: kb-017
+topic: storage
+text: Prepared instant coffee should be refrigerated promptly and consumed within 24 hours. Prepared coffee should not be left at room temperature for a long time.

@@ -1,0 +1,3 @@
+id: kb-018
+topic: brewing
+text: A standard serving of ready-to-drink cold brew is one 200 ml bottle. Dilute with water or milk if a milder strength is preferred.

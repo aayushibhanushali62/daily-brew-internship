@@ -1,0 +1,3 @@
+id: kb-014
+topic: orders
+text: For a damaged or leaking delivery, do not drink the product. Ask for the order number and photos, then connect the customer to support.

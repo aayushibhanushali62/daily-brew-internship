@@ -1,0 +1,3 @@
+id: kb-010
+topic: offers
+text: Discount codes apply only to eligible products and cannot be combined unless the checkout page explicitly allows stacking.

@@ -1,0 +1,1001 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T00503,9876500001,2026-11-01T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00504,9876500002,2026-11-01T12:00:00,email,where is my order?,closed
+T00505,9876500003,2026-11-01T15:00:00,whatsapp,where is my order?,closed
+T00506,9876500004,2026-11-01T18:00:00,email,Can you update me on my shipment?,closed
+T00507,9876500005,2026-11-01T21:00:00,whatsapp,where is my order?,open
+T00508,9876500006,2026-11-02T00:00:00,email,where is my order?,closed
+T00509,9876500007,2026-11-02T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00510,9876500008,2026-11-02T06:00:00,email,where is my order?,closed
+T00511,9876500009,2026-11-02T09:00:00,whatsapp,where is my order?,open
+T00512,9876500010,2026-11-02T12:00:00,email,Can you update me on my shipment?,closed
+T00513,9876500011,2026-11-02T15:00:00,whatsapp,where is my order?,closed
+T00514,9876500012,2026-11-02T18:00:00,email,where is my order?,closed
+T00515,9876500013,2026-11-02T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00516,9876500014,2026-11-03T00:00:00,email,where is my order?,closed
+T00517,9876500015,2026-11-03T03:00:00,whatsapp,where is my order?,closed
+T00518,9876500016,2026-11-03T06:00:00,email,Can you update me on my shipment?,closed
+T00519,9876500017,2026-11-03T09:00:00,whatsapp,where is my order?,open
+T00520,9876500018,2026-11-03T12:00:00,email,where is my order?,closed
+T00521,9876500019,2026-11-03T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00522,9876500020,2026-11-03T18:00:00,email,where is my order?,closed
+T00523,9876500021,2026-11-03T21:00:00,whatsapp,where is my order?,open
+T00524,9876500022,2026-11-04T00:00:00,email,Can you update me on my shipment?,closed
+T00525,9876500023,2026-11-04T03:00:00,whatsapp,where is my order?,closed
+T00526,9876500024,2026-11-04T06:00:00,email,where is my order?,closed
+T00527,9876500025,2026-11-04T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00528,9876500026,2026-11-04T12:00:00,email,where is my order?,closed
+T00529,9876500027,2026-11-04T15:00:00,whatsapp,where is my order?,closed
+T00530,9876500028,2026-11-04T18:00:00,email,Can you update me on my shipment?,closed
+T00531,9876500029,2026-11-04T21:00:00,whatsapp,where is my order?,open
+T00532,9876500030,2026-11-05T00:00:00,email,where is my order?,closed
+T00533,9876500031,2026-11-05T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00534,9876500032,2026-11-05T06:00:00,email,where is my order?,closed
+T00535,9876500033,2026-11-05T09:00:00,whatsapp,where is my order?,open
+T00536,9876500034,2026-11-05T12:00:00,email,Can you update me on my shipment?,closed
+T00537,9876500035,2026-11-05T15:00:00,whatsapp,where is my order?,closed
+T00538,9876500036,2026-11-05T18:00:00,email,where is my order?,closed
+T00539,9876500037,2026-11-05T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00540,9876500038,2026-11-06T00:00:00,email,where is my order?,closed
+T00541,9876500039,2026-11-06T03:00:00,whatsapp,where is my order?,closed
+T00542,9876500040,2026-11-06T06:00:00,email,Can you update me on my shipment?,closed
+T00543,9876500041,2026-11-06T09:00:00,whatsapp,where is my order?,open
+T00544,9876500042,2026-11-06T12:00:00,email,where is my order?,closed
+T00545,9876500043,2026-11-06T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00546,9876500044,2026-11-06T18:00:00,email,where is my order?,closed
+T00547,9876500045,2026-11-06T21:00:00,whatsapp,where is my order?,open
+T00548,9876500046,2026-11-07T00:00:00,email,Can you update me on my shipment?,closed
+T00549,9876500047,2026-11-07T03:00:00,whatsapp,where is my order?,closed
+T00550,9876500048,2026-11-07T06:00:00,email,where is my order?,closed
+T00551,9876500049,2026-11-07T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00552,9876500050,2026-11-07T12:00:00,email,where is my order?,closed
+T00553,9876500051,2026-11-07T15:00:00,whatsapp,where is my order?,closed
+T00554,9876500052,2026-11-07T18:00:00,email,Can you update me on my shipment?,closed
+T00555,9876500053,2026-11-07T21:00:00,whatsapp,where is my order?,open
+T00556,9876500054,2026-11-08T00:00:00,email,where is my order?,closed
+T00557,9876500055,2026-11-08T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00558,9876500056,2026-11-08T06:00:00,email,where is my order?,closed
+T00559,9876500057,2026-11-08T09:00:00,whatsapp,where is my order?,open
+T00560,9876500058,2026-11-08T12:00:00,email,Can you update me on my shipment?,closed
+T00561,9876500059,2026-11-08T15:00:00,whatsapp,where is my order?,closed
+T00562,9876500060,2026-11-08T18:00:00,email,where is my order?,closed
+T00563,9876500061,2026-11-08T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00564,9876500062,2026-11-09T00:00:00,email,where is my order?,closed
+T00565,9876500063,2026-11-09T03:00:00,whatsapp,where is my order?,closed
+T00566,9876500064,2026-11-09T06:00:00,email,Can you update me on my shipment?,closed
+T00567,9876500065,2026-11-09T09:00:00,whatsapp,where is my order?,open
+T00568,9876500066,2026-11-09T12:00:00,email,where is my order?,closed
+T00569,9876500067,2026-11-09T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00570,9876500068,2026-11-09T18:00:00,email,where is my order?,closed
+T00571,9876500069,2026-11-09T21:00:00,whatsapp,where is my order?,open
+T00572,9876500070,2026-11-10T00:00:00,email,Can you update me on my shipment?,closed
+T00573,9876500071,2026-11-10T03:00:00,whatsapp,where is my order?,closed
+T00574,9876500072,2026-11-10T06:00:00,email,where is my order?,closed
+T00575,9876500073,2026-11-10T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00576,9876500074,2026-11-10T12:00:00,email,where is my order?,closed
+T00577,9876500075,2026-11-10T15:00:00,whatsapp,where is my order?,closed
+T00578,9876500076,2026-11-10T18:00:00,email,Can you update me on my shipment?,closed
+T00579,9876500077,2026-11-10T21:00:00,whatsapp,where is my order?,open
+T00580,9876500078,2026-11-11T00:00:00,email,where is my order?,closed
+T00581,9876500079,2026-11-11T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00582,9876500080,2026-11-11T06:00:00,email,where is my order?,closed
+T00583,9876500081,2026-11-11T09:00:00,whatsapp,where is my order?,open
+T00584,9876500082,2026-11-11T12:00:00,email,Can you update me on my shipment?,closed
+T00585,9876500083,2026-11-11T15:00:00,whatsapp,where is my order?,closed
+T00586,9876500084,2026-11-11T18:00:00,email,where is my order?,closed
+T00587,9876500085,2026-11-11T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00588,9876500086,2026-11-12T00:00:00,email,where is my order?,closed
+T00589,9876500087,2026-11-12T03:00:00,whatsapp,where is my order?,closed
+T00590,9876500088,2026-11-12T06:00:00,email,Can you update me on my shipment?,closed
+T00591,9876500089,2026-11-12T09:00:00,whatsapp,where is my order?,open
+T00592,9876500090,2026-11-12T12:00:00,email,where is my order?,closed
+T00593,9876500091,2026-11-12T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00594,9876500092,2026-11-12T18:00:00,email,where is my order?,closed
+T00595,9876500093,2026-11-12T21:00:00,whatsapp,where is my order?,open
+T00596,9876500094,2026-11-13T00:00:00,email,Can you update me on my shipment?,closed
+T00597,9876500095,2026-11-13T03:00:00,whatsapp,where is my order?,closed
+T00598,9876500096,2026-11-13T06:00:00,email,where is my order?,closed
+T00599,9876500097,2026-11-13T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00600,9876500098,2026-11-13T12:00:00,email,where is my order?,closed
+T00601,9876500099,2026-11-13T15:00:00,whatsapp,where is my order?,closed
+T00602,9876500100,2026-11-13T18:00:00,email,Can you update me on my shipment?,closed
+T00603,9876500101,2026-11-13T21:00:00,whatsapp,where is my order?,open
+T00604,9876500102,2026-11-14T00:00:00,email,where is my order?,closed
+T00605,9876500103,2026-11-14T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00606,9876500104,2026-11-14T06:00:00,email,where is my order?,closed
+T00607,9876500105,2026-11-14T09:00:00,whatsapp,where is my order?,open
+T00608,9876500106,2026-11-14T12:00:00,email,Can you update me on my shipment?,closed
+T00609,9876500107,2026-11-14T15:00:00,whatsapp,where is my order?,closed
+T00610,9876500108,2026-11-14T18:00:00,email,where is my order?,closed
+T00611,9876500109,2026-11-14T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00612,9876500110,2026-11-15T00:00:00,email,where is my order?,closed
+T00613,9876500111,2026-11-15T03:00:00,whatsapp,where is my order?,closed
+T00614,9876500112,2026-11-15T06:00:00,email,Can you update me on my shipment?,closed
+T00615,9876500113,2026-11-15T09:00:00,whatsapp,where is my order?,open
+T00616,9876500114,2026-11-15T12:00:00,email,where is my order?,closed
+T00617,9876500115,2026-11-15T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00618,9876500116,2026-11-15T18:00:00,email,where is my order?,closed
+T00619,9876500117,2026-11-15T21:00:00,whatsapp,where is my order?,open
+T00620,9876500118,2026-11-16T00:00:00,email,Can you update me on my shipment?,closed
+T00621,9876500119,2026-11-16T03:00:00,whatsapp,where is my order?,closed
+T00622,9876500120,2026-11-16T06:00:00,email,where is my order?,closed
+T00623,9876500121,2026-11-16T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00624,9876500122,2026-11-16T12:00:00,email,where is my order?,closed
+T00625,9876500123,2026-11-16T15:00:00,whatsapp,where is my order?,closed
+T00626,9876500124,2026-11-16T18:00:00,email,Can you update me on my shipment?,closed
+T00627,9876500125,2026-11-16T21:00:00,whatsapp,where is my order?,open
+T00628,9876500126,2026-11-17T00:00:00,email,where is my order?,closed
+T00629,9876500127,2026-11-17T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00630,9876500128,2026-11-17T06:00:00,email,where is my order?,closed
+T00631,9876500129,2026-11-17T09:00:00,whatsapp,where is my order?,open
+T00632,9876500130,2026-11-17T12:00:00,email,Can you update me on my shipment?,closed
+T00633,9876500131,2026-11-17T15:00:00,whatsapp,where is my order?,closed
+T00634,9876500132,2026-11-17T18:00:00,email,where is my order?,closed
+T00635,9876500133,2026-11-17T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00636,9876500134,2026-11-18T00:00:00,email,where is my order?,closed
+T00637,9876500135,2026-11-18T03:00:00,whatsapp,where is my order?,closed
+T00638,9876500136,2026-11-18T06:00:00,email,Can you update me on my shipment?,closed
+T00639,9876500137,2026-11-18T09:00:00,whatsapp,where is my order?,open
+T00640,9876500138,2026-11-18T12:00:00,email,where is my order?,closed
+T00641,9876500139,2026-11-18T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00642,9876500140,2026-11-18T18:00:00,email,where is my order?,closed
+T00643,9876500141,2026-11-18T21:00:00,whatsapp,where is my order?,open
+T00644,9876500142,2026-11-19T00:00:00,email,Can you update me on my shipment?,closed
+T00645,9876500143,2026-11-19T03:00:00,whatsapp,where is my order?,closed
+T00646,9876500144,2026-11-19T06:00:00,email,where is my order?,closed
+T00647,9876500145,2026-11-19T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00648,9876500146,2026-11-19T12:00:00,email,where is my order?,closed
+T00649,9876500147,2026-11-19T15:00:00,whatsapp,where is my order?,closed
+T00650,9876500148,2026-11-19T18:00:00,email,Can you update me on my shipment?,closed
+T00651,9876500149,2026-11-19T21:00:00,whatsapp,where is my order?,open
+T00652,9876500150,2026-11-20T00:00:00,email,where is my order?,closed
+T00653,9876500151,2026-11-20T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00654,9876500152,2026-11-20T06:00:00,email,where is my order?,closed
+T00655,9876500153,2026-11-20T09:00:00,whatsapp,where is my order?,open
+T00656,9876500154,2026-11-20T12:00:00,email,Can you update me on my shipment?,closed
+T00657,9876500155,2026-11-20T15:00:00,whatsapp,where is my order?,closed
+T00658,9876500156,2026-11-20T18:00:00,email,where is my order?,closed
+T00659,9876500157,2026-11-20T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00660,9876500158,2026-11-21T00:00:00,email,where is my order?,closed
+T00661,9876500159,2026-11-21T03:00:00,whatsapp,where is my order?,closed
+T00662,9876500160,2026-11-21T06:00:00,email,Can you update me on my shipment?,closed
+T00663,9876500161,2026-11-21T09:00:00,whatsapp,where is my order?,open
+T00664,9876500162,2026-11-21T12:00:00,email,where is my order?,closed
+T00665,9876500163,2026-11-21T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00666,9876500164,2026-11-21T18:00:00,email,where is my order?,closed
+T00667,9876500165,2026-11-21T21:00:00,whatsapp,where is my order?,open
+T00668,9876500166,2026-11-22T00:00:00,email,Can you update me on my shipment?,closed
+T00669,9876500167,2026-11-22T03:00:00,whatsapp,where is my order?,closed
+T00670,9876500168,2026-11-22T06:00:00,email,where is my order?,closed
+T00671,9876500169,2026-11-22T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00672,9876500170,2026-11-22T12:00:00,email,where is my order?,closed
+T00673,9876500171,2026-11-22T15:00:00,whatsapp,where is my order?,closed
+T00674,9876500172,2026-11-22T18:00:00,email,Can you update me on my shipment?,closed
+T00675,9876500173,2026-11-22T21:00:00,whatsapp,where is my order?,open
+T00676,9876500174,2026-11-23T00:00:00,email,where is my order?,closed
+T00677,9876500175,2026-11-23T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00678,9876500176,2026-11-23T06:00:00,email,where is my order?,closed
+T00679,9876500177,2026-11-23T09:00:00,whatsapp,where is my order?,open
+T00680,9876500178,2026-11-23T12:00:00,email,Can you update me on my shipment?,closed
+T00681,9876500179,2026-11-23T15:00:00,whatsapp,where is my order?,closed
+T00682,9876500180,2026-11-23T18:00:00,email,where is my order?,closed
+T00683,9876500001,2026-11-23T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00684,9876500002,2026-11-24T00:00:00,email,where is my order?,closed
+T00685,9876500003,2026-11-24T03:00:00,whatsapp,where is my order?,closed
+T00686,9876500004,2026-11-24T06:00:00,email,Can you update me on my shipment?,closed
+T00687,9876500005,2026-11-24T09:00:00,whatsapp,where is my order?,open
+T00688,9876500006,2026-11-24T12:00:00,email,where is my order?,closed
+T00689,9876500007,2026-11-24T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00690,9876500008,2026-11-24T18:00:00,email,where is my order?,closed
+T00691,9876500009,2026-11-24T21:00:00,whatsapp,where is my order?,open
+T00692,9876500010,2026-11-25T00:00:00,email,Can you update me on my shipment?,closed
+T00693,9876500011,2026-11-25T03:00:00,whatsapp,where is my order?,closed
+T00694,9876500012,2026-11-25T06:00:00,email,where is my order?,closed
+T00695,9876500013,2026-11-25T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00696,9876500014,2026-11-25T12:00:00,email,where is my order?,closed
+T00697,9876500015,2026-11-25T15:00:00,whatsapp,where is my order?,closed
+T00698,9876500016,2026-11-25T18:00:00,email,Can you update me on my shipment?,closed
+T00699,9876500017,2026-11-25T21:00:00,whatsapp,where is my order?,open
+T00700,9876500018,2026-11-26T00:00:00,email,where is my order?,closed
+T00701,9876500019,2026-11-26T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00702,9876500020,2026-11-26T06:00:00,email,where is my order?,closed
+T00703,9876500021,2026-11-26T09:00:00,whatsapp,where is my order?,open
+T00704,9876500022,2026-11-26T12:00:00,email,Can you update me on my shipment?,closed
+T00705,9876500023,2026-11-26T15:00:00,whatsapp,where is my order?,closed
+T00706,9876500024,2026-11-26T18:00:00,email,where is my order?,closed
+T00707,9876500025,2026-11-26T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00708,9876500026,2026-11-27T00:00:00,email,where is my order?,closed
+T00709,9876500027,2026-11-27T03:00:00,whatsapp,where is my order?,closed
+T00710,9876500028,2026-11-27T06:00:00,email,Can you update me on my shipment?,closed
+T00711,9876500029,2026-11-27T09:00:00,whatsapp,where is my order?,open
+T00712,9876500030,2026-11-27T12:00:00,email,where is my order?,closed
+T00713,9876500031,2026-11-27T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00714,9876500032,2026-11-27T18:00:00,email,where is my order?,closed
+T00715,9876500033,2026-11-27T21:00:00,whatsapp,where is my order?,open
+T00716,9876500034,2026-11-28T00:00:00,email,Can you update me on my shipment?,closed
+T00717,9876500035,2026-11-28T03:00:00,whatsapp,where is my order?,closed
+T00718,9876500036,2026-11-28T06:00:00,email,where is my order?,closed
+T00719,9876500037,2026-11-28T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00720,9876500038,2026-11-28T12:00:00,email,where is my order?,closed
+T00721,9876500039,2026-11-28T15:00:00,whatsapp,where is my order?,closed
+T00722,9876500040,2026-11-28T18:00:00,email,Can you update me on my shipment?,closed
+T00723,9876500041,2026-11-28T21:00:00,whatsapp,where is my order?,open
+T00724,9876500042,2026-11-29T00:00:00,email,where is my order?,closed
+T00725,9876500043,2026-11-29T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00726,9876500044,2026-11-29T06:00:00,email,where is my order?,closed
+T00727,9876500045,2026-11-29T09:00:00,whatsapp,where is my order?,open
+T00728,9876500046,2026-11-29T12:00:00,email,Can you update me on my shipment?,closed
+T00729,9876500047,2026-11-29T15:00:00,whatsapp,where is my order?,closed
+T00730,9876500048,2026-11-29T18:00:00,email,where is my order?,closed
+T00731,9876500049,2026-11-29T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00732,9876500050,2026-11-30T00:00:00,email,where is my order?,closed
+T00733,9876500051,2026-11-30T03:00:00,whatsapp,where is my order?,closed
+T00734,9876500052,2026-11-30T06:00:00,email,Can you update me on my shipment?,closed
+T00735,9876500053,2026-11-30T09:00:00,whatsapp,where is my order?,open
+T00736,9876500054,2026-11-30T12:00:00,email,where is my order?,closed
+T00737,9876500055,2026-11-30T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00738,9876500056,2026-11-30T18:00:00,email,where is my order?,closed
+T00739,9876500057,2026-11-30T21:00:00,whatsapp,where is my order?,open
+T00740,9876500058,2026-12-01T00:00:00,email,Can you update me on my shipment?,closed
+T00741,9876500059,2026-12-01T03:00:00,whatsapp,where is my order?,closed
+T00742,9876500060,2026-12-01T06:00:00,email,where is my order?,closed
+T00743,9876500061,2026-12-01T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00744,9876500062,2026-12-01T12:00:00,email,where is my order?,closed
+T00745,9876500063,2026-12-01T15:00:00,whatsapp,where is my order?,closed
+T00746,9876500064,2026-12-01T18:00:00,email,Can you update me on my shipment?,closed
+T00747,9876500065,2026-12-01T21:00:00,whatsapp,where is my order?,open
+T00748,9876500066,2026-12-02T00:00:00,email,where is my order?,closed
+T00749,9876500067,2026-12-02T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00750,9876500068,2026-12-02T06:00:00,email,where is my order?,closed
+T00751,9876500069,2026-12-02T09:00:00,whatsapp,where is my order?,open
+T00752,9876500070,2026-12-02T12:00:00,email,Can you update me on my shipment?,closed
+T00753,9876500071,2026-12-02T15:00:00,whatsapp,where is my order?,closed
+T00754,9876500072,2026-12-02T18:00:00,email,where is my order?,closed
+T00755,9876500073,2026-12-02T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00756,9876500074,2026-12-03T00:00:00,email,where is my order?,closed
+T00757,9876500075,2026-12-03T03:00:00,whatsapp,where is my order?,closed
+T00758,9876500076,2026-12-03T06:00:00,email,Can you update me on my shipment?,closed
+T00759,9876500077,2026-12-03T09:00:00,whatsapp,where is my order?,open
+T00760,9876500078,2026-12-03T12:00:00,email,where is my order?,closed
+T00761,9876500079,2026-12-03T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00762,9876500080,2026-12-03T18:00:00,email,where is my order?,closed
+T00763,9876500081,2026-12-03T21:00:00,whatsapp,where is my order?,open
+T00764,9876500082,2026-12-04T00:00:00,email,Can you update me on my shipment?,closed
+T00765,9876500083,2026-12-04T03:00:00,whatsapp,where is my order?,closed
+T00766,9876500084,2026-12-04T06:00:00,email,where is my order?,closed
+T00767,9876500085,2026-12-04T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00768,9876500086,2026-12-04T12:00:00,email,where is my order?,closed
+T00769,9876500087,2026-12-04T15:00:00,whatsapp,where is my order?,closed
+T00770,9876500088,2026-12-04T18:00:00,email,Can you update me on my shipment?,closed
+T00771,9876500089,2026-12-04T21:00:00,whatsapp,where is my order?,open
+T00772,9876500090,2026-12-05T00:00:00,email,where is my order?,closed
+T00773,9876500091,2026-12-05T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00774,9876500092,2026-12-05T06:00:00,email,where is my order?,closed
+T00775,9876500093,2026-12-05T09:00:00,whatsapp,where is my order?,open
+T00776,9876500094,2026-12-05T12:00:00,email,Can you update me on my shipment?,closed
+T00777,9876500095,2026-12-05T15:00:00,whatsapp,where is my order?,closed
+T00778,9876500096,2026-12-05T18:00:00,email,where is my order?,closed
+T00779,9876500097,2026-12-05T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00780,9876500098,2026-12-06T00:00:00,email,where is my order?,closed
+T00781,9876500099,2026-12-06T03:00:00,whatsapp,where is my order?,closed
+T00782,9876500100,2026-12-06T06:00:00,email,Can you update me on my shipment?,closed
+T00783,9876500101,2026-12-06T09:00:00,whatsapp,where is my order?,open
+T00784,9876500102,2026-12-06T12:00:00,email,where is my order?,closed
+T00785,9876500103,2026-12-06T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00786,9876500104,2026-12-06T18:00:00,email,where is my order?,closed
+T00787,9876500105,2026-12-06T21:00:00,whatsapp,where is my order?,open
+T00788,9876500106,2026-12-07T00:00:00,email,Can you update me on my shipment?,closed
+T00789,9876500107,2026-12-07T03:00:00,whatsapp,where is my order?,closed
+T00790,9876500108,2026-12-07T06:00:00,email,where is my order?,closed
+T00791,9876500109,2026-12-07T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00792,9876500110,2026-12-07T12:00:00,email,where is my order?,closed
+T00793,9876500111,2026-12-07T15:00:00,whatsapp,where is my order?,closed
+T00794,9876500112,2026-12-07T18:00:00,email,Can you update me on my shipment?,closed
+T00795,9876500113,2026-12-07T21:00:00,whatsapp,where is my order?,open
+T00796,9876500114,2026-12-08T00:00:00,email,where is my order?,closed
+T00797,9876500115,2026-12-08T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00798,9876500116,2026-12-08T06:00:00,email,where is my order?,closed
+T00799,9876500117,2026-12-08T09:00:00,whatsapp,where is my order?,open
+T00800,9876500118,2026-12-08T12:00:00,email,Can you update me on my shipment?,closed
+T00801,9876500119,2026-12-08T15:00:00,whatsapp,where is my order?,closed
+T00802,9876500120,2026-12-08T18:00:00,email,where is my order?,closed
+T00803,9876500121,2026-12-08T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00804,9876500122,2026-12-09T00:00:00,email,where is my order?,closed
+T00805,9876500123,2026-12-09T03:00:00,whatsapp,where is my order?,closed
+T00806,9876500124,2026-12-09T06:00:00,email,Can you update me on my shipment?,closed
+T00807,9876500125,2026-12-09T09:00:00,whatsapp,where is my order?,open
+T00808,9876500126,2026-12-09T12:00:00,email,where is my order?,closed
+T00809,9876500127,2026-12-09T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00810,9876500128,2026-12-09T18:00:00,email,where is my order?,closed
+T00811,9876500129,2026-12-09T21:00:00,whatsapp,where is my order?,open
+T00812,9876500130,2026-12-10T00:00:00,email,Can you update me on my shipment?,closed
+T00813,9876500131,2026-12-10T03:00:00,whatsapp,where is my order?,closed
+T00814,9876500132,2026-12-10T06:00:00,email,where is my order?,closed
+T00815,9876500133,2026-12-10T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00816,9876500134,2026-12-10T12:00:00,email,where is my order?,closed
+T00817,9876500135,2026-12-10T15:00:00,whatsapp,where is my order?,closed
+T00818,9876500136,2026-12-10T18:00:00,email,Can you update me on my shipment?,closed
+T00819,9876500137,2026-12-10T21:00:00,whatsapp,where is my order?,open
+T00820,9876500138,2026-12-11T00:00:00,email,where is my order?,closed
+T00821,9876500139,2026-12-11T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00822,9876500140,2026-12-11T06:00:00,email,where is my order?,closed
+T00823,9876500141,2026-12-11T09:00:00,whatsapp,where is my order?,open
+T00824,9876500142,2026-12-11T12:00:00,email,Can you update me on my shipment?,closed
+T00825,9876500143,2026-12-11T15:00:00,whatsapp,where is my order?,closed
+T00826,9876500144,2026-12-11T18:00:00,email,where is my order?,closed
+T00827,9876500145,2026-12-11T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00828,9876500146,2026-12-12T00:00:00,email,where is my order?,closed
+T00829,9876500147,2026-12-12T03:00:00,whatsapp,where is my order?,closed
+T00830,9876500148,2026-12-12T06:00:00,email,Can you update me on my shipment?,closed
+T00831,9876500149,2026-12-12T09:00:00,whatsapp,where is my order?,open
+T00832,9876500150,2026-12-12T12:00:00,email,where is my order?,closed
+T00833,9876500151,2026-12-12T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00834,9876500152,2026-12-12T18:00:00,email,where is my order?,closed
+T00835,9876500153,2026-12-12T21:00:00,whatsapp,where is my order?,open
+T00836,9876500154,2026-12-13T00:00:00,email,Can you update me on my shipment?,closed
+T00837,9876500155,2026-12-13T03:00:00,whatsapp,where is my order?,closed
+T00838,9876500156,2026-12-13T06:00:00,email,where is my order?,closed
+T00839,9876500157,2026-12-13T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00840,9876500158,2026-12-13T12:00:00,email,where is my order?,closed
+T00841,9876500159,2026-12-13T15:00:00,whatsapp,where is my order?,closed
+T00842,9876500160,2026-12-13T18:00:00,email,Can you update me on my shipment?,closed
+T00843,9876500161,2026-12-13T21:00:00,whatsapp,where is my order?,open
+T00844,9876500162,2026-12-14T00:00:00,email,where is my order?,closed
+T00845,9876500163,2026-12-14T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00846,9876500164,2026-12-14T06:00:00,email,where is my order?,closed
+T00847,9876500165,2026-12-14T09:00:00,whatsapp,where is my order?,open
+T00848,9876500166,2026-12-14T12:00:00,email,Can you update me on my shipment?,closed
+T00849,9876500167,2026-12-14T15:00:00,whatsapp,where is my order?,closed
+T00850,9876500168,2026-12-14T18:00:00,email,where is my order?,closed
+T00851,9876500169,2026-12-14T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00852,9876500170,2026-12-15T00:00:00,email,where is my order?,closed
+T00853,9876500171,2026-12-15T03:00:00,whatsapp,where is my order?,closed
+T00854,9876500172,2026-12-15T06:00:00,email,Can you update me on my shipment?,closed
+T00855,9876500173,2026-12-15T09:00:00,whatsapp,where is my order?,open
+T00856,9876500174,2026-12-15T12:00:00,email,where is my order?,closed
+T00857,9876500175,2026-12-15T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00858,9876500176,2026-12-15T18:00:00,email,where is my order?,closed
+T00859,9876500177,2026-12-15T21:00:00,whatsapp,where is my order?,open
+T00860,9876500178,2026-12-16T00:00:00,email,Can you update me on my shipment?,closed
+T00861,9876500179,2026-12-16T03:00:00,whatsapp,where is my order?,closed
+T00862,9876500180,2026-12-16T06:00:00,email,where is my order?,closed
+T00863,9876500001,2026-12-16T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00864,9876500002,2026-12-16T12:00:00,email,where is my order?,closed
+T00865,9876500003,2026-12-16T15:00:00,whatsapp,where is my order?,closed
+T00866,9876500004,2026-12-16T18:00:00,email,Can you update me on my shipment?,closed
+T00867,9876500005,2026-12-16T21:00:00,whatsapp,where is my order?,open
+T00868,9876500006,2026-12-17T00:00:00,email,where is my order?,closed
+T00869,9876500007,2026-12-17T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00870,9876500008,2026-12-17T06:00:00,email,where is my order?,closed
+T00871,9876500009,2026-12-17T09:00:00,whatsapp,where is my order?,open
+T00872,9876500010,2026-12-17T12:00:00,email,Can you update me on my shipment?,closed
+T00873,9876500011,2026-12-17T15:00:00,whatsapp,where is my order?,closed
+T00874,9876500012,2026-12-17T18:00:00,email,where is my order?,closed
+T00875,9876500013,2026-12-17T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00876,9876500014,2026-12-18T00:00:00,email,where is my order?,closed
+T00877,9876500015,2026-12-18T03:00:00,whatsapp,where is my order?,closed
+T00878,9876500016,2026-12-18T06:00:00,email,Can you update me on my shipment?,closed
+T00879,9876500017,2026-12-18T09:00:00,whatsapp,where is my order?,open
+T00880,9876500018,2026-12-18T12:00:00,email,where is my order?,closed
+T00881,9876500019,2026-12-18T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00882,9876500020,2026-12-18T18:00:00,email,where is my order?,closed
+T00883,9876500021,2026-12-18T21:00:00,whatsapp,where is my order?,open
+T00884,9876500022,2026-12-19T00:00:00,email,Can you update me on my shipment?,closed
+T00885,9876500023,2026-12-19T03:00:00,whatsapp,where is my order?,closed
+T00886,9876500024,2026-12-19T06:00:00,email,where is my order?,closed
+T00887,9876500025,2026-12-19T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00888,9876500026,2026-12-19T12:00:00,email,where is my order?,closed
+T00889,9876500027,2026-12-19T15:00:00,whatsapp,where is my order?,closed
+T00890,9876500028,2026-12-19T18:00:00,email,Can you update me on my shipment?,closed
+T00891,9876500029,2026-12-19T21:00:00,whatsapp,where is my order?,open
+T00892,9876500030,2026-12-20T00:00:00,email,where is my order?,closed
+T00893,9876500031,2026-12-20T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00894,9876500032,2026-12-20T06:00:00,email,where is my order?,closed
+T00895,9876500033,2026-12-20T09:00:00,whatsapp,where is my order?,open
+T00896,9876500034,2026-12-20T12:00:00,email,Can you update me on my shipment?,closed
+T00897,9876500035,2026-12-20T15:00:00,whatsapp,where is my order?,closed
+T00898,9876500036,2026-12-20T18:00:00,email,where is my order?,closed
+T00899,9876500037,2026-12-20T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00900,9876500038,2026-12-21T00:00:00,email,where is my order?,closed
+T00901,9876500039,2026-12-21T03:00:00,whatsapp,where is my order?,closed
+T00902,9876500040,2026-12-21T06:00:00,email,Can you update me on my shipment?,closed
+T00903,9876500041,2026-12-21T09:00:00,whatsapp,where is my order?,open
+T00904,9876500042,2026-12-21T12:00:00,email,where is my order?,closed
+T00905,9876500043,2026-12-21T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00906,9876500044,2026-12-21T18:00:00,email,where is my order?,closed
+T00907,9876500045,2026-12-21T21:00:00,whatsapp,where is my order?,open
+T00908,9876500046,2026-12-22T00:00:00,email,Can you update me on my shipment?,closed
+T00909,9876500047,2026-12-22T03:00:00,whatsapp,where is my order?,closed
+T00910,9876500048,2026-12-22T06:00:00,email,where is my order?,closed
+T00911,9876500049,2026-12-22T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00912,9876500050,2026-12-22T12:00:00,email,where is my order?,closed
+T00913,9876500051,2026-12-22T15:00:00,whatsapp,where is my order?,closed
+T00914,9876500052,2026-12-22T18:00:00,email,Can you update me on my shipment?,closed
+T00915,9876500053,2026-12-22T21:00:00,whatsapp,where is my order?,open
+T00916,9876500054,2026-12-23T00:00:00,email,where is my order?,closed
+T00917,9876500055,2026-12-23T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00918,9876500056,2026-12-23T06:00:00,email,where is my order?,closed
+T00919,9876500057,2026-12-23T09:00:00,whatsapp,where is my order?,open
+T00920,9876500058,2026-12-23T12:00:00,email,Can you update me on my shipment?,closed
+T00921,9876500059,2026-12-23T15:00:00,whatsapp,where is my order?,closed
+T00922,9876500060,2026-12-23T18:00:00,email,where is my order?,closed
+T00923,9876500061,2026-12-23T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00924,9876500062,2026-12-24T00:00:00,email,where is my order?,closed
+T00925,9876500063,2026-12-24T03:00:00,whatsapp,where is my order?,closed
+T00926,9876500064,2026-12-24T06:00:00,email,Can you update me on my shipment?,closed
+T00927,9876500065,2026-12-24T09:00:00,whatsapp,where is my order?,open
+T00928,9876500066,2026-12-24T12:00:00,email,where is my order?,closed
+T00929,9876500067,2026-12-24T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00930,9876500068,2026-12-24T18:00:00,email,where is my order?,closed
+T00931,9876500069,2026-12-24T21:00:00,whatsapp,where is my order?,open
+T00932,9876500070,2026-12-25T00:00:00,email,Can you update me on my shipment?,closed
+T00933,9876500071,2026-12-25T03:00:00,whatsapp,where is my order?,closed
+T00934,9876500072,2026-12-25T06:00:00,email,where is my order?,closed
+T00935,9876500073,2026-12-25T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00936,9876500074,2026-12-25T12:00:00,email,where is my order?,closed
+T00937,9876500075,2026-12-25T15:00:00,whatsapp,where is my order?,closed
+T00938,9876500076,2026-12-25T18:00:00,email,Can you update me on my shipment?,closed
+T00939,9876500077,2026-12-25T21:00:00,whatsapp,where is my order?,open
+T00940,9876500078,2026-12-26T00:00:00,email,where is my order?,closed
+T00941,9876500079,2026-12-26T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00942,9876500080,2026-12-26T06:00:00,email,where is my order?,closed
+T00943,9876500081,2026-12-26T09:00:00,whatsapp,where is my order?,open
+T00944,9876500082,2026-12-26T12:00:00,email,Can you update me on my shipment?,closed
+T00945,9876500083,2026-12-26T15:00:00,whatsapp,where is my order?,closed
+T00946,9876500084,2026-12-26T18:00:00,email,where is my order?,closed
+T00947,9876500085,2026-12-26T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00948,9876500086,2026-12-27T00:00:00,email,where is my order?,closed
+T00949,9876500087,2026-12-27T03:00:00,whatsapp,where is my order?,closed
+T00950,9876500088,2026-12-27T06:00:00,email,Can you update me on my shipment?,closed
+T00951,9876500089,2026-12-27T09:00:00,whatsapp,where is my order?,open
+T00952,9876500090,2026-12-27T12:00:00,email,where is my order?,closed
+T00953,9876500091,2026-12-27T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00954,9876500092,2026-12-27T18:00:00,email,where is my order?,closed
+T00955,9876500093,2026-12-27T21:00:00,whatsapp,where is my order?,open
+T00956,9876500094,2026-12-28T00:00:00,email,Can you update me on my shipment?,closed
+T00957,9876500095,2026-12-28T03:00:00,whatsapp,where is my order?,closed
+T00958,9876500096,2026-12-28T06:00:00,email,where is my order?,closed
+T00959,9876500097,2026-12-28T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00960,9876500098,2026-12-28T12:00:00,email,where is my order?,closed
+T00961,9876500099,2026-12-28T15:00:00,whatsapp,where is my order?,closed
+T00962,9876500100,2026-12-28T18:00:00,email,Can you update me on my shipment?,closed
+T00963,9876500101,2026-12-28T21:00:00,whatsapp,where is my order?,open
+T00964,9876500102,2026-12-29T00:00:00,email,where is my order?,closed
+T00965,9876500103,2026-12-29T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00966,9876500104,2026-12-29T06:00:00,email,where is my order?,closed
+T00967,9876500105,2026-12-29T09:00:00,whatsapp,where is my order?,open
+T00968,9876500106,2026-12-29T12:00:00,email,Can you update me on my shipment?,closed
+T00969,9876500107,2026-12-29T15:00:00,whatsapp,where is my order?,closed
+T00970,9876500108,2026-12-29T18:00:00,email,where is my order?,closed
+T00971,9876500109,2026-12-29T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00972,9876500110,2026-12-30T00:00:00,email,where is my order?,closed
+T00973,9876500111,2026-12-30T03:00:00,whatsapp,where is my order?,closed
+T00974,9876500112,2026-12-30T06:00:00,email,Can you update me on my shipment?,closed
+T00975,9876500113,2026-12-30T09:00:00,whatsapp,where is my order?,open
+T00976,9876500114,2026-12-30T12:00:00,email,where is my order?,closed
+T00977,9876500115,2026-12-30T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T00978,9876500116,2026-12-30T18:00:00,email,where is my order?,closed
+T00979,9876500117,2026-12-30T21:00:00,whatsapp,where is my order?,open
+T00980,9876500118,2026-12-31T00:00:00,email,Can you update me on my shipment?,closed
+T00981,9876500119,2026-12-31T03:00:00,whatsapp,where is my order?,closed
+T00982,9876500120,2026-12-31T06:00:00,email,where is my order?,closed
+T00983,9876500121,2026-12-31T09:00:00,whatsapp,Can you update me on my shipment?,open
+T00984,9876500122,2026-12-31T12:00:00,email,where is my order?,closed
+T00985,9876500123,2026-12-31T15:00:00,whatsapp,where is my order?,closed
+T00986,9876500124,2026-12-31T18:00:00,email,Can you update me on my shipment?,closed
+T00987,9876500125,2026-12-31T21:00:00,whatsapp,where is my order?,open
+T00988,9876500126,2027-01-01T00:00:00,email,where is my order?,closed
+T00989,9876500127,2027-01-01T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T00990,9876500128,2027-01-01T06:00:00,email,where is my order?,closed
+T00991,9876500129,2027-01-01T09:00:00,whatsapp,where is my order?,open
+T00992,9876500130,2027-01-01T12:00:00,email,Can you update me on my shipment?,closed
+T00993,9876500131,2027-01-01T15:00:00,whatsapp,where is my order?,closed
+T00994,9876500132,2027-01-01T18:00:00,email,where is my order?,closed
+T00995,9876500133,2027-01-01T21:00:00,whatsapp,Can you update me on my shipment?,open
+T00996,9876500134,2027-01-02T00:00:00,email,where is my order?,closed
+T00997,9876500135,2027-01-02T03:00:00,whatsapp,where is my order?,closed
+T00998,9876500136,2027-01-02T06:00:00,email,Can you update me on my shipment?,closed
+T00999,9876500137,2027-01-02T09:00:00,whatsapp,where is my order?,open
+T01000,9876500138,2027-01-02T12:00:00,email,where is my order?,closed
+T01001,9876500139,2027-01-02T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01002,9876500140,2027-01-02T18:00:00,email,where is my order?,closed
+T01003,9876500141,2027-01-02T21:00:00,whatsapp,where is my order?,open
+T01004,9876500142,2027-01-03T00:00:00,email,Can you update me on my shipment?,closed
+T01005,9876500143,2027-01-03T03:00:00,whatsapp,where is my order?,closed
+T01006,9876500144,2027-01-03T06:00:00,email,where is my order?,closed
+T01007,9876500145,2027-01-03T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01008,9876500146,2027-01-03T12:00:00,email,where is my order?,closed
+T01009,9876500147,2027-01-03T15:00:00,whatsapp,where is my order?,closed
+T01010,9876500148,2027-01-03T18:00:00,email,Can you update me on my shipment?,closed
+T01011,9876500149,2027-01-03T21:00:00,whatsapp,where is my order?,open
+T01012,9876500150,2027-01-04T00:00:00,email,where is my order?,closed
+T01013,9876500151,2027-01-04T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01014,9876500152,2027-01-04T06:00:00,email,where is my order?,closed
+T01015,9876500153,2027-01-04T09:00:00,whatsapp,where is my order?,open
+T01016,9876500154,2027-01-04T12:00:00,email,Can you update me on my shipment?,closed
+T01017,9876500155,2027-01-04T15:00:00,whatsapp,where is my order?,closed
+T01018,9876500156,2027-01-04T18:00:00,email,where is my order?,closed
+T01019,9876500157,2027-01-04T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01020,9876500158,2027-01-05T00:00:00,email,where is my order?,closed
+T01021,9876500159,2027-01-05T03:00:00,whatsapp,where is my order?,closed
+T01022,9876500160,2027-01-05T06:00:00,email,Can you update me on my shipment?,closed
+T01023,9876500161,2027-01-05T09:00:00,whatsapp,where is my order?,open
+T01024,9876500162,2027-01-05T12:00:00,email,where is my order?,closed
+T01025,9876500163,2027-01-05T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01026,9876500164,2027-01-05T18:00:00,email,where is my order?,closed
+T01027,9876500165,2027-01-05T21:00:00,whatsapp,where is my order?,open
+T01028,9876500166,2027-01-06T00:00:00,email,Can you update me on my shipment?,closed
+T01029,9876500167,2027-01-06T03:00:00,whatsapp,where is my order?,closed
+T01030,9876500168,2027-01-06T06:00:00,email,where is my order?,closed
+T01031,9876500169,2027-01-06T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01032,9876500170,2027-01-06T12:00:00,email,where is my order?,closed
+T01033,9876500171,2027-01-06T15:00:00,whatsapp,where is my order?,closed
+T01034,9876500172,2027-01-06T18:00:00,email,Can you update me on my shipment?,closed
+T01035,9876500173,2027-01-06T21:00:00,whatsapp,where is my order?,open
+T01036,9876500174,2027-01-07T00:00:00,email,where is my order?,closed
+T01037,9876500175,2027-01-07T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01038,9876500176,2027-01-07T06:00:00,email,where is my order?,closed
+T01039,9876500177,2027-01-07T09:00:00,whatsapp,where is my order?,open
+T01040,9876500178,2027-01-07T12:00:00,email,Can you update me on my shipment?,closed
+T01041,9876500179,2027-01-07T15:00:00,whatsapp,where is my order?,closed
+T01042,9876500180,2027-01-07T18:00:00,email,where is my order?,closed
+T01043,9876500001,2027-01-07T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01044,9876500002,2027-01-08T00:00:00,email,where is my order?,closed
+T01045,9876500003,2027-01-08T03:00:00,whatsapp,where is my order?,closed
+T01046,9876500004,2027-01-08T06:00:00,email,Can you update me on my shipment?,closed
+T01047,9876500005,2027-01-08T09:00:00,whatsapp,where is my order?,open
+T01048,9876500006,2027-01-08T12:00:00,email,where is my order?,closed
+T01049,9876500007,2027-01-08T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01050,9876500008,2027-01-08T18:00:00,email,where is my order?,closed
+T01051,9876500009,2027-01-08T21:00:00,whatsapp,where is my order?,open
+T01052,9876500010,2027-01-09T00:00:00,email,Can you update me on my shipment?,closed
+T01053,9876500011,2027-01-09T03:00:00,whatsapp,where is my order?,closed
+T01054,9876500012,2027-01-09T06:00:00,email,where is my order?,closed
+T01055,9876500013,2027-01-09T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01056,9876500014,2027-01-09T12:00:00,email,where is my order?,closed
+T01057,9876500015,2027-01-09T15:00:00,whatsapp,where is my order?,closed
+T01058,9876500016,2027-01-09T18:00:00,email,Can you update me on my shipment?,closed
+T01059,9876500017,2027-01-09T21:00:00,whatsapp,where is my order?,open
+T01060,9876500018,2027-01-10T00:00:00,email,where is my order?,closed
+T01061,9876500019,2027-01-10T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01062,9876500020,2027-01-10T06:00:00,email,where is my order?,closed
+T01063,9876500021,2027-01-10T09:00:00,whatsapp,where is my order?,open
+T01064,9876500022,2027-01-10T12:00:00,email,Can you update me on my shipment?,closed
+T01065,9876500023,2027-01-10T15:00:00,whatsapp,where is my order?,closed
+T01066,9876500024,2027-01-10T18:00:00,email,where is my order?,closed
+T01067,9876500025,2027-01-10T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01068,9876500026,2027-01-11T00:00:00,email,where is my order?,closed
+T01069,9876500027,2027-01-11T03:00:00,whatsapp,where is my order?,closed
+T01070,9876500028,2027-01-11T06:00:00,email,Can you update me on my shipment?,closed
+T01071,9876500029,2027-01-11T09:00:00,whatsapp,where is my order?,open
+T01072,9876500030,2027-01-11T12:00:00,email,where is my order?,closed
+T01073,9876500031,2027-01-11T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01074,9876500032,2027-01-11T18:00:00,email,where is my order?,closed
+T01075,9876500033,2027-01-11T21:00:00,whatsapp,where is my order?,open
+T01076,9876500034,2027-01-12T00:00:00,email,Can you update me on my shipment?,closed
+T01077,9876500035,2027-01-12T03:00:00,whatsapp,where is my order?,closed
+T01078,9876500036,2027-01-12T06:00:00,email,where is my order?,closed
+T01079,9876500037,2027-01-12T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01080,9876500038,2027-01-12T12:00:00,email,where is my order?,closed
+T01081,9876500039,2027-01-12T15:00:00,whatsapp,where is my order?,closed
+T01082,9876500040,2027-01-12T18:00:00,email,Can you update me on my shipment?,closed
+T01083,9876500041,2027-01-12T21:00:00,whatsapp,where is my order?,open
+T01084,9876500042,2027-01-13T00:00:00,email,where is my order?,closed
+T01085,9876500043,2027-01-13T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01086,9876500044,2027-01-13T06:00:00,email,where is my order?,closed
+T01087,9876500045,2027-01-13T09:00:00,whatsapp,where is my order?,open
+T01088,9876500046,2027-01-13T12:00:00,email,Can you update me on my shipment?,closed
+T01089,9876500047,2027-01-13T15:00:00,whatsapp,where is my order?,closed
+T01090,9876500048,2027-01-13T18:00:00,email,where is my order?,closed
+T01091,9876500049,2027-01-13T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01092,9876500050,2027-01-14T00:00:00,email,where is my order?,closed
+T01093,9876500051,2027-01-14T03:00:00,whatsapp,where is my order?,closed
+T01094,9876500052,2027-01-14T06:00:00,email,Can you update me on my shipment?,closed
+T01095,9876500053,2027-01-14T09:00:00,whatsapp,where is my order?,open
+T01096,9876500054,2027-01-14T12:00:00,email,where is my order?,closed
+T01097,9876500055,2027-01-14T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01098,9876500056,2027-01-14T18:00:00,email,where is my order?,closed
+T01099,9876500057,2027-01-14T21:00:00,whatsapp,where is my order?,open
+T01100,9876500058,2027-01-15T00:00:00,email,Can you update me on my shipment?,closed
+T01101,9876500059,2027-01-15T03:00:00,whatsapp,where is my order?,closed
+T01102,9876500060,2027-01-15T06:00:00,email,where is my order?,closed
+T01103,9876500061,2027-01-15T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01104,9876500062,2027-01-15T12:00:00,email,where is my order?,closed
+T01105,9876500063,2027-01-15T15:00:00,whatsapp,where is my order?,closed
+T01106,9876500064,2027-01-15T18:00:00,email,Can you update me on my shipment?,closed
+T01107,9876500065,2027-01-15T21:00:00,whatsapp,where is my order?,open
+T01108,9876500066,2027-01-16T00:00:00,email,where is my order?,closed
+T01109,9876500067,2027-01-16T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01110,9876500068,2027-01-16T06:00:00,email,where is my order?,closed
+T01111,9876500069,2027-01-16T09:00:00,whatsapp,where is my order?,open
+T01112,9876500070,2027-01-16T12:00:00,email,Can you update me on my shipment?,closed
+T01113,9876500071,2027-01-16T15:00:00,whatsapp,where is my order?,closed
+T01114,9876500072,2027-01-16T18:00:00,email,where is my order?,closed
+T01115,9876500073,2027-01-16T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01116,9876500074,2027-01-17T00:00:00,email,where is my order?,closed
+T01117,9876500075,2027-01-17T03:00:00,whatsapp,where is my order?,closed
+T01118,9876500076,2027-01-17T06:00:00,email,Can you update me on my shipment?,closed
+T01119,9876500077,2027-01-17T09:00:00,whatsapp,where is my order?,open
+T01120,9876500078,2027-01-17T12:00:00,email,where is my order?,closed
+T01121,9876500079,2027-01-17T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01122,9876500080,2027-01-17T18:00:00,email,where is my order?,closed
+T01123,9876500081,2027-01-17T21:00:00,whatsapp,where is my order?,open
+T01124,9876500082,2027-01-18T00:00:00,email,Can you update me on my shipment?,closed
+T01125,9876500083,2027-01-18T03:00:00,whatsapp,where is my order?,closed
+T01126,9876500084,2027-01-18T06:00:00,email,where is my order?,closed
+T01127,9876500085,2027-01-18T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01128,9876500086,2027-01-18T12:00:00,email,where is my order?,closed
+T01129,9876500087,2027-01-18T15:00:00,whatsapp,where is my order?,closed
+T01130,9876500088,2027-01-18T18:00:00,email,Can you update me on my shipment?,closed
+T01131,9876500089,2027-01-18T21:00:00,whatsapp,where is my order?,open
+T01132,9876500090,2027-01-19T00:00:00,email,where is my order?,closed
+T01133,9876500091,2027-01-19T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01134,9876500092,2027-01-19T06:00:00,email,where is my order?,closed
+T01135,9876500093,2027-01-19T09:00:00,whatsapp,where is my order?,open
+T01136,9876500094,2027-01-19T12:00:00,email,Can you update me on my shipment?,closed
+T01137,9876500095,2027-01-19T15:00:00,whatsapp,where is my order?,closed
+T01138,9876500096,2027-01-19T18:00:00,email,where is my order?,closed
+T01139,9876500097,2027-01-19T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01140,9876500098,2027-01-20T00:00:00,email,where is my order?,closed
+T01141,9876500099,2027-01-20T03:00:00,whatsapp,where is my order?,closed
+T01142,9876500100,2027-01-20T06:00:00,email,Can you update me on my shipment?,closed
+T01143,9876500101,2027-01-20T09:00:00,whatsapp,where is my order?,open
+T01144,9876500102,2027-01-20T12:00:00,email,where is my order?,closed
+T01145,9876500103,2027-01-20T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01146,9876500104,2027-01-20T18:00:00,email,where is my order?,closed
+T01147,9876500105,2027-01-20T21:00:00,whatsapp,where is my order?,open
+T01148,9876500106,2027-01-21T00:00:00,email,Can you update me on my shipment?,closed
+T01149,9876500107,2027-01-21T03:00:00,whatsapp,where is my order?,closed
+T01150,9876500108,2027-01-21T06:00:00,email,where is my order?,closed
+T01151,9876500109,2027-01-21T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01152,9876500110,2027-01-21T12:00:00,email,where is my order?,closed
+T01153,9876500111,2027-01-21T15:00:00,whatsapp,where is my order?,closed
+T01154,9876500112,2027-01-21T18:00:00,email,Can you update me on my shipment?,closed
+T01155,9876500113,2027-01-21T21:00:00,whatsapp,where is my order?,open
+T01156,9876500114,2027-01-22T00:00:00,email,where is my order?,closed
+T01157,9876500115,2027-01-22T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01158,9876500116,2027-01-22T06:00:00,email,where is my order?,closed
+T01159,9876500117,2027-01-22T09:00:00,whatsapp,where is my order?,open
+T01160,9876500118,2027-01-22T12:00:00,email,Can you update me on my shipment?,closed
+T01161,9876500119,2027-01-22T15:00:00,whatsapp,where is my order?,closed
+T01162,9876500120,2027-01-22T18:00:00,email,where is my order?,closed
+T01163,9876500121,2027-01-22T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01164,9876500122,2027-01-23T00:00:00,email,where is my order?,closed
+T01165,9876500123,2027-01-23T03:00:00,whatsapp,where is my order?,closed
+T01166,9876500124,2027-01-23T06:00:00,email,Can you update me on my shipment?,closed
+T01167,9876500125,2027-01-23T09:00:00,whatsapp,where is my order?,open
+T01168,9876500126,2027-01-23T12:00:00,email,where is my order?,closed
+T01169,9876500127,2027-01-23T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01170,9876500128,2027-01-23T18:00:00,email,where is my order?,closed
+T01171,9876500129,2027-01-23T21:00:00,whatsapp,where is my order?,open
+T01172,9876500130,2027-01-24T00:00:00,email,Can you update me on my shipment?,closed
+T01173,9876500131,2027-01-24T03:00:00,whatsapp,where is my order?,closed
+T01174,9876500132,2027-01-24T06:00:00,email,where is my order?,closed
+T01175,9876500133,2027-01-24T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01176,9876500134,2027-01-24T12:00:00,email,where is my order?,closed
+T01177,9876500135,2027-01-24T15:00:00,whatsapp,where is my order?,closed
+T01178,9876500136,2027-01-24T18:00:00,email,Can you update me on my shipment?,closed
+T01179,9876500137,2027-01-24T21:00:00,whatsapp,where is my order?,open
+T01180,9876500138,2027-01-25T00:00:00,email,where is my order?,closed
+T01181,9876500139,2027-01-25T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01182,9876500140,2027-01-25T06:00:00,email,where is my order?,closed
+T01183,9876500141,2027-01-25T09:00:00,whatsapp,where is my order?,open
+T01184,9876500142,2027-01-25T12:00:00,email,Can you update me on my shipment?,closed
+T01185,9876500143,2027-01-25T15:00:00,whatsapp,where is my order?,closed
+T01186,9876500144,2027-01-25T18:00:00,email,where is my order?,closed
+T01187,9876500145,2027-01-25T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01188,9876500146,2027-01-26T00:00:00,email,where is my order?,closed
+T01189,9876500147,2027-01-26T03:00:00,whatsapp,where is my order?,closed
+T01190,9876500148,2027-01-26T06:00:00,email,Can you update me on my shipment?,closed
+T01191,9876500149,2027-01-26T09:00:00,whatsapp,where is my order?,open
+T01192,9876500150,2027-01-26T12:00:00,email,where is my order?,closed
+T01193,9876500151,2027-01-26T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01194,9876500152,2027-01-26T18:00:00,email,where is my order?,closed
+T01195,9876500153,2027-01-26T21:00:00,whatsapp,where is my order?,open
+T01196,9876500154,2027-01-27T00:00:00,email,Can you update me on my shipment?,closed
+T01197,9876500155,2027-01-27T03:00:00,whatsapp,where is my order?,closed
+T01198,9876500156,2027-01-27T06:00:00,email,where is my order?,closed
+T01199,9876500157,2027-01-27T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01200,9876500158,2027-01-27T12:00:00,email,where is my order?,closed
+T01201,9876500159,2027-01-27T15:00:00,whatsapp,where is my order?,closed
+T01202,9876500160,2027-01-27T18:00:00,email,Can you update me on my shipment?,closed
+T01203,9876500161,2027-01-27T21:00:00,whatsapp,where is my order?,open
+T01204,9876500162,2027-01-28T00:00:00,email,where is my order?,closed
+T01205,9876500163,2027-01-28T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01206,9876500164,2027-01-28T06:00:00,email,where is my order?,closed
+T01207,9876500165,2027-01-28T09:00:00,whatsapp,where is my order?,open
+T01208,9876500166,2027-01-28T12:00:00,email,Can you update me on my shipment?,closed
+T01209,9876500167,2027-01-28T15:00:00,whatsapp,where is my order?,closed
+T01210,9876500168,2027-01-28T18:00:00,email,where is my order?,closed
+T01211,9876500169,2027-01-28T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01212,9876500170,2027-01-29T00:00:00,email,where is my order?,closed
+T01213,9876500171,2027-01-29T03:00:00,whatsapp,where is my order?,closed
+T01214,9876500172,2027-01-29T06:00:00,email,Can you update me on my shipment?,closed
+T01215,9876500173,2027-01-29T09:00:00,whatsapp,where is my order?,open
+T01216,9876500174,2027-01-29T12:00:00,email,where is my order?,closed
+T01217,9876500175,2027-01-29T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01218,9876500176,2027-01-29T18:00:00,email,where is my order?,closed
+T01219,9876500177,2027-01-29T21:00:00,whatsapp,where is my order?,open
+T01220,9876500178,2027-01-30T00:00:00,email,Can you update me on my shipment?,closed
+T01221,9876500179,2027-01-30T03:00:00,whatsapp,where is my order?,closed
+T01222,9876500180,2027-01-30T06:00:00,email,where is my order?,closed
+T01223,9876500001,2027-01-30T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01224,9876500002,2027-01-30T12:00:00,email,where is my order?,closed
+T01225,9876500003,2027-01-30T15:00:00,whatsapp,where is my order?,closed
+T01226,9876500004,2027-01-30T18:00:00,email,Can you update me on my shipment?,closed
+T01227,9876500005,2027-01-30T21:00:00,whatsapp,where is my order?,open
+T01228,9876500006,2027-01-31T00:00:00,email,where is my order?,closed
+T01229,9876500007,2027-01-31T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01230,9876500008,2027-01-31T06:00:00,email,where is my order?,closed
+T01231,9876500009,2027-01-31T09:00:00,whatsapp,where is my order?,open
+T01232,9876500010,2027-01-31T12:00:00,email,Can you update me on my shipment?,closed
+T01233,9876500011,2027-01-31T15:00:00,whatsapp,where is my order?,closed
+T01234,9876500012,2027-01-31T18:00:00,email,where is my order?,closed
+T01235,9876500013,2027-01-31T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01236,9876500014,2027-02-01T00:00:00,email,where is my order?,closed
+T01237,9876500015,2027-02-01T03:00:00,whatsapp,where is my order?,closed
+T01238,9876500016,2027-02-01T06:00:00,email,Can you update me on my shipment?,closed
+T01239,9876500017,2027-02-01T09:00:00,whatsapp,where is my order?,open
+T01240,9876500018,2027-02-01T12:00:00,email,where is my order?,closed
+T01241,9876500019,2027-02-01T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01242,9876500020,2027-02-01T18:00:00,email,where is my order?,closed
+T01243,9876500021,2027-02-01T21:00:00,whatsapp,where is my order?,open
+T01244,9876500022,2027-02-02T00:00:00,email,Can you update me on my shipment?,closed
+T01245,9876500023,2027-02-02T03:00:00,whatsapp,where is my order?,closed
+T01246,9876500024,2027-02-02T06:00:00,email,where is my order?,closed
+T01247,9876500025,2027-02-02T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01248,9876500026,2027-02-02T12:00:00,email,where is my order?,closed
+T01249,9876500027,2027-02-02T15:00:00,whatsapp,where is my order?,closed
+T01250,9876500028,2027-02-02T18:00:00,email,Can you update me on my shipment?,closed
+T01251,9876500029,2027-02-02T21:00:00,whatsapp,where is my order?,open
+T01252,9876500030,2027-02-03T00:00:00,email,where is my order?,closed
+T01253,9876500031,2027-02-03T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01254,9876500032,2027-02-03T06:00:00,email,where is my order?,closed
+T01255,9876500033,2027-02-03T09:00:00,whatsapp,where is my order?,open
+T01256,9876500034,2027-02-03T12:00:00,email,Can you update me on my shipment?,closed
+T01257,9876500035,2027-02-03T15:00:00,whatsapp,where is my order?,closed
+T01258,9876500036,2027-02-03T18:00:00,email,where is my order?,closed
+T01259,9876500037,2027-02-03T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01260,9876500038,2027-02-04T00:00:00,email,where is my order?,closed
+T01261,9876500039,2027-02-04T03:00:00,whatsapp,where is my order?,closed
+T01262,9876500040,2027-02-04T06:00:00,email,Can you update me on my shipment?,closed
+T01263,9876500041,2027-02-04T09:00:00,whatsapp,where is my order?,open
+T01264,9876500042,2027-02-04T12:00:00,email,where is my order?,closed
+T01265,9876500043,2027-02-04T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01266,9876500044,2027-02-04T18:00:00,email,where is my order?,closed
+T01267,9876500045,2027-02-04T21:00:00,whatsapp,where is my order?,open
+T01268,9876500046,2027-02-05T00:00:00,email,Can you update me on my shipment?,closed
+T01269,9876500047,2027-02-05T03:00:00,whatsapp,where is my order?,closed
+T01270,9876500048,2027-02-05T06:00:00,email,where is my order?,closed
+T01271,9876500049,2027-02-05T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01272,9876500050,2027-02-05T12:00:00,email,where is my order?,closed
+T01273,9876500051,2027-02-05T15:00:00,whatsapp,where is my order?,closed
+T01274,9876500052,2027-02-05T18:00:00,email,Can you update me on my shipment?,closed
+T01275,9876500053,2027-02-05T21:00:00,whatsapp,where is my order?,open
+T01276,9876500054,2027-02-06T00:00:00,email,where is my order?,closed
+T01277,9876500055,2027-02-06T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01278,9876500056,2027-02-06T06:00:00,email,where is my order?,closed
+T01279,9876500057,2027-02-06T09:00:00,whatsapp,where is my order?,open
+T01280,9876500058,2027-02-06T12:00:00,email,Can you update me on my shipment?,closed
+T01281,9876500059,2027-02-06T15:00:00,whatsapp,where is my order?,closed
+T01282,9876500060,2027-02-06T18:00:00,email,where is my order?,closed
+T01283,9876500061,2027-02-06T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01284,9876500062,2027-02-07T00:00:00,email,where is my order?,closed
+T01285,9876500063,2027-02-07T03:00:00,whatsapp,where is my order?,closed
+T01286,9876500064,2027-02-07T06:00:00,email,Can you update me on my shipment?,closed
+T01287,9876500065,2027-02-07T09:00:00,whatsapp,where is my order?,open
+T01288,9876500066,2027-02-07T12:00:00,email,where is my order?,closed
+T01289,9876500067,2027-02-07T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01290,9876500068,2027-02-07T18:00:00,email,where is my order?,closed
+T01291,9876500069,2027-02-07T21:00:00,whatsapp,where is my order?,open
+T01292,9876500070,2027-02-08T00:00:00,email,Can you update me on my shipment?,closed
+T01293,9876500071,2027-02-08T03:00:00,whatsapp,where is my order?,closed
+T01294,9876500072,2027-02-08T06:00:00,email,where is my order?,closed
+T01295,9876500073,2027-02-08T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01296,9876500074,2027-02-08T12:00:00,email,where is my order?,closed
+T01297,9876500075,2027-02-08T15:00:00,whatsapp,where is my order?,closed
+T01298,9876500076,2027-02-08T18:00:00,email,Can you update me on my shipment?,closed
+T01299,9876500077,2027-02-08T21:00:00,whatsapp,where is my order?,open
+T01300,9876500078,2027-02-09T00:00:00,email,where is my order?,closed
+T01301,9876500079,2027-02-09T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01302,9876500080,2027-02-09T06:00:00,email,where is my order?,closed
+T01303,9876500081,2027-02-09T09:00:00,whatsapp,where is my order?,open
+T01304,9876500082,2027-02-09T12:00:00,email,Can you update me on my shipment?,closed
+T01305,9876500083,2027-02-09T15:00:00,whatsapp,where is my order?,closed
+T01306,9876500084,2027-02-09T18:00:00,email,where is my order?,closed
+T01307,9876500085,2027-02-09T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01308,9876500086,2027-02-10T00:00:00,email,where is my order?,closed
+T01309,9876500087,2027-02-10T03:00:00,whatsapp,where is my order?,closed
+T01310,9876500088,2027-02-10T06:00:00,email,Can you update me on my shipment?,closed
+T01311,9876500089,2027-02-10T09:00:00,whatsapp,where is my order?,open
+T01312,9876500090,2027-02-10T12:00:00,email,where is my order?,closed
+T01313,9876500091,2027-02-10T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01314,9876500092,2027-02-10T18:00:00,email,where is my order?,closed
+T01315,9876500093,2027-02-10T21:00:00,whatsapp,where is my order?,open
+T01316,9876500094,2027-02-11T00:00:00,email,Can you update me on my shipment?,closed
+T01317,9876500095,2027-02-11T03:00:00,whatsapp,where is my order?,closed
+T01318,9876500096,2027-02-11T06:00:00,email,where is my order?,closed
+T01319,9876500097,2027-02-11T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01320,9876500098,2027-02-11T12:00:00,email,where is my order?,closed
+T01321,9876500099,2027-02-11T15:00:00,whatsapp,where is my order?,closed
+T01322,9876500100,2027-02-11T18:00:00,email,Can you update me on my shipment?,closed
+T01323,9876500101,2027-02-11T21:00:00,whatsapp,where is my order?,open
+T01324,9876500102,2027-02-12T00:00:00,email,where is my order?,closed
+T01325,9876500103,2027-02-12T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01326,9876500104,2027-02-12T06:00:00,email,where is my order?,closed
+T01327,9876500105,2027-02-12T09:00:00,whatsapp,where is my order?,open
+T01328,9876500106,2027-02-12T12:00:00,email,Can you update me on my shipment?,closed
+T01329,9876500107,2027-02-12T15:00:00,whatsapp,where is my order?,closed
+T01330,9876500108,2027-02-12T18:00:00,email,where is my order?,closed
+T01331,9876500109,2027-02-12T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01332,9876500110,2027-02-13T00:00:00,email,where is my order?,closed
+T01333,9876500111,2027-02-13T03:00:00,whatsapp,where is my order?,closed
+T01334,9876500112,2027-02-13T06:00:00,email,Can you update me on my shipment?,closed
+T01335,9876500113,2027-02-13T09:00:00,whatsapp,where is my order?,open
+T01336,9876500114,2027-02-13T12:00:00,email,where is my order?,closed
+T01337,9876500115,2027-02-13T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01338,9876500116,2027-02-13T18:00:00,email,where is my order?,closed
+T01339,9876500117,2027-02-13T21:00:00,whatsapp,where is my order?,open
+T01340,9876500118,2027-02-14T00:00:00,email,Can you update me on my shipment?,closed
+T01341,9876500119,2027-02-14T03:00:00,whatsapp,where is my order?,closed
+T01342,9876500120,2027-02-14T06:00:00,email,where is my order?,closed
+T01343,9876500121,2027-02-14T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01344,9876500122,2027-02-14T12:00:00,email,where is my order?,closed
+T01345,9876500123,2027-02-14T15:00:00,whatsapp,where is my order?,closed
+T01346,9876500124,2027-02-14T18:00:00,email,Can you update me on my shipment?,closed
+T01347,9876500125,2027-02-14T21:00:00,whatsapp,where is my order?,open
+T01348,9876500126,2027-02-15T00:00:00,email,where is my order?,closed
+T01349,9876500127,2027-02-15T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01350,9876500128,2027-02-15T06:00:00,email,where is my order?,closed
+T01351,9876500129,2027-02-15T09:00:00,whatsapp,where is my order?,open
+T01352,9876500130,2027-02-15T12:00:00,email,Can you update me on my shipment?,closed
+T01353,9876500131,2027-02-15T15:00:00,whatsapp,where is my order?,closed
+T01354,9876500132,2027-02-15T18:00:00,email,where is my order?,closed
+T01355,9876500133,2027-02-15T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01356,9876500134,2027-02-16T00:00:00,email,where is my order?,closed
+T01357,9876500135,2027-02-16T03:00:00,whatsapp,where is my order?,closed
+T01358,9876500136,2027-02-16T06:00:00,email,Can you update me on my shipment?,closed
+T01359,9876500137,2027-02-16T09:00:00,whatsapp,where is my order?,open
+T01360,9876500138,2027-02-16T12:00:00,email,where is my order?,closed
+T01361,9876500139,2027-02-16T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01362,9876500140,2027-02-16T18:00:00,email,where is my order?,closed
+T01363,9876500141,2027-02-16T21:00:00,whatsapp,where is my order?,open
+T01364,9876500142,2027-02-17T00:00:00,email,Can you update me on my shipment?,closed
+T01365,9876500143,2027-02-17T03:00:00,whatsapp,where is my order?,closed
+T01366,9876500144,2027-02-17T06:00:00,email,where is my order?,closed
+T01367,9876500145,2027-02-17T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01368,9876500146,2027-02-17T12:00:00,email,where is my order?,closed
+T01369,9876500147,2027-02-17T15:00:00,whatsapp,where is my order?,closed
+T01370,9876500148,2027-02-17T18:00:00,email,Can you update me on my shipment?,closed
+T01371,9876500149,2027-02-17T21:00:00,whatsapp,where is my order?,open
+T01372,9876500150,2027-02-18T00:00:00,email,where is my order?,closed
+T01373,9876500151,2027-02-18T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01374,9876500152,2027-02-18T06:00:00,email,where is my order?,closed
+T01375,9876500153,2027-02-18T09:00:00,whatsapp,where is my order?,open
+T01376,9876500154,2027-02-18T12:00:00,email,Can you update me on my shipment?,closed
+T01377,9876500155,2027-02-18T15:00:00,whatsapp,where is my order?,closed
+T01378,9876500156,2027-02-18T18:00:00,email,where is my order?,closed
+T01379,9876500157,2027-02-18T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01380,9876500158,2027-02-19T00:00:00,email,where is my order?,closed
+T01381,9876500159,2027-02-19T03:00:00,whatsapp,where is my order?,closed
+T01382,9876500160,2027-02-19T06:00:00,email,Can you update me on my shipment?,closed
+T01383,9876500161,2027-02-19T09:00:00,whatsapp,where is my order?,open
+T01384,9876500162,2027-02-19T12:00:00,email,where is my order?,closed
+T01385,9876500163,2027-02-19T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01386,9876500164,2027-02-19T18:00:00,email,where is my order?,closed
+T01387,9876500165,2027-02-19T21:00:00,whatsapp,where is my order?,open
+T01388,9876500166,2027-02-20T00:00:00,email,Can you update me on my shipment?,closed
+T01389,9876500167,2027-02-20T03:00:00,whatsapp,where is my order?,closed
+T01390,9876500168,2027-02-20T06:00:00,email,where is my order?,closed
+T01391,9876500169,2027-02-20T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01392,9876500170,2027-02-20T12:00:00,email,where is my order?,closed
+T01393,9876500171,2027-02-20T15:00:00,whatsapp,where is my order?,closed
+T01394,9876500172,2027-02-20T18:00:00,email,Can you update me on my shipment?,closed
+T01395,9876500173,2027-02-20T21:00:00,whatsapp,where is my order?,open
+T01396,9876500174,2027-02-21T00:00:00,email,where is my order?,closed
+T01397,9876500175,2027-02-21T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01398,9876500176,2027-02-21T06:00:00,email,where is my order?,closed
+T01399,9876500177,2027-02-21T09:00:00,whatsapp,where is my order?,open
+T01400,9876500178,2027-02-21T12:00:00,email,Can you update me on my shipment?,closed
+T01401,9876500179,2027-02-21T15:00:00,whatsapp,where is my order?,closed
+T01402,9876500180,2027-02-21T18:00:00,email,where is my order?,closed
+T01403,9876500001,2027-02-21T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01404,9876500002,2027-02-22T00:00:00,email,where is my order?,closed
+T01405,9876500003,2027-02-22T03:00:00,whatsapp,where is my order?,closed
+T01406,9876500004,2027-02-22T06:00:00,email,Can you update me on my shipment?,closed
+T01407,9876500005,2027-02-22T09:00:00,whatsapp,where is my order?,open
+T01408,9876500006,2027-02-22T12:00:00,email,where is my order?,closed
+T01409,9876500007,2027-02-22T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01410,9876500008,2027-02-22T18:00:00,email,where is my order?,closed
+T01411,9876500009,2027-02-22T21:00:00,whatsapp,where is my order?,open
+T01412,9876500010,2027-02-23T00:00:00,email,Can you update me on my shipment?,closed
+T01413,9876500011,2027-02-23T03:00:00,whatsapp,where is my order?,closed
+T01414,9876500012,2027-02-23T06:00:00,email,where is my order?,closed
+T01415,9876500013,2027-02-23T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01416,9876500014,2027-02-23T12:00:00,email,where is my order?,closed
+T01417,9876500015,2027-02-23T15:00:00,whatsapp,where is my order?,closed
+T01418,9876500016,2027-02-23T18:00:00,email,Can you update me on my shipment?,closed
+T01419,9876500017,2027-02-23T21:00:00,whatsapp,where is my order?,open
+T01420,9876500018,2027-02-24T00:00:00,email,where is my order?,closed
+T01421,9876500019,2027-02-24T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01422,9876500020,2027-02-24T06:00:00,email,where is my order?,closed
+T01423,9876500021,2027-02-24T09:00:00,whatsapp,where is my order?,open
+T01424,9876500022,2027-02-24T12:00:00,email,Can you update me on my shipment?,closed
+T01425,9876500023,2027-02-24T15:00:00,whatsapp,where is my order?,closed
+T01426,9876500024,2027-02-24T18:00:00,email,where is my order?,closed
+T01427,9876500025,2027-02-24T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01428,9876500026,2027-02-25T00:00:00,email,where is my order?,closed
+T01429,9876500027,2027-02-25T03:00:00,whatsapp,where is my order?,closed
+T01430,9876500028,2027-02-25T06:00:00,email,Can you update me on my shipment?,closed
+T01431,9876500029,2027-02-25T09:00:00,whatsapp,where is my order?,open
+T01432,9876500030,2027-02-25T12:00:00,email,where is my order?,closed
+T01433,9876500031,2027-02-25T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01434,9876500032,2027-02-25T18:00:00,email,where is my order?,closed
+T01435,9876500033,2027-02-25T21:00:00,whatsapp,where is my order?,open
+T01436,9876500034,2027-02-26T00:00:00,email,Can you update me on my shipment?,closed
+T01437,9876500035,2027-02-26T03:00:00,whatsapp,where is my order?,closed
+T01438,9876500036,2027-02-26T06:00:00,email,where is my order?,closed
+T01439,9876500037,2027-02-26T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01440,9876500038,2027-02-26T12:00:00,email,where is my order?,closed
+T01441,9876500039,2027-02-26T15:00:00,whatsapp,where is my order?,closed
+T01442,9876500040,2027-02-26T18:00:00,email,Can you update me on my shipment?,closed
+T01443,9876500041,2027-02-26T21:00:00,whatsapp,where is my order?,open
+T01444,9876500042,2027-02-27T00:00:00,email,where is my order?,closed
+T01445,9876500043,2027-02-27T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01446,9876500044,2027-02-27T06:00:00,email,where is my order?,closed
+T01447,9876500045,2027-02-27T09:00:00,whatsapp,where is my order?,open
+T01448,9876500046,2027-02-27T12:00:00,email,Can you update me on my shipment?,closed
+T01449,9876500047,2027-02-27T15:00:00,whatsapp,where is my order?,closed
+T01450,9876500048,2027-02-27T18:00:00,email,where is my order?,closed
+T01451,9876500049,2027-02-27T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01452,9876500050,2027-02-28T00:00:00,email,where is my order?,closed
+T01453,9876500051,2027-02-28T03:00:00,whatsapp,where is my order?,closed
+T01454,9876500052,2027-02-28T06:00:00,email,Can you update me on my shipment?,closed
+T01455,9876500053,2027-02-28T09:00:00,whatsapp,where is my order?,open
+T01456,9876500054,2027-02-28T12:00:00,email,where is my order?,closed
+T01457,9876500055,2027-02-28T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01458,9876500056,2027-02-28T18:00:00,email,where is my order?,closed
+T01459,9876500057,2027-02-28T21:00:00,whatsapp,where is my order?,open
+T01460,9876500058,2027-03-01T00:00:00,email,Can you update me on my shipment?,closed
+T01461,9876500059,2027-03-01T03:00:00,whatsapp,where is my order?,closed
+T01462,9876500060,2027-03-01T06:00:00,email,where is my order?,closed
+T01463,9876500061,2027-03-01T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01464,9876500062,2027-03-01T12:00:00,email,where is my order?,closed
+T01465,9876500063,2027-03-01T15:00:00,whatsapp,where is my order?,closed
+T01466,9876500064,2027-03-01T18:00:00,email,Can you update me on my shipment?,closed
+T01467,9876500065,2027-03-01T21:00:00,whatsapp,where is my order?,open
+T01468,9876500066,2027-03-02T00:00:00,email,where is my order?,closed
+T01469,9876500067,2027-03-02T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01470,9876500068,2027-03-02T06:00:00,email,where is my order?,closed
+T01471,9876500069,2027-03-02T09:00:00,whatsapp,where is my order?,open
+T01472,9876500070,2027-03-02T12:00:00,email,Can you update me on my shipment?,closed
+T01473,9876500071,2027-03-02T15:00:00,whatsapp,where is my order?,closed
+T01474,9876500072,2027-03-02T18:00:00,email,where is my order?,closed
+T01475,9876500073,2027-03-02T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01476,9876500074,2027-03-03T00:00:00,email,where is my order?,closed
+T01477,9876500075,2027-03-03T03:00:00,whatsapp,where is my order?,closed
+T01478,9876500076,2027-03-03T06:00:00,email,Can you update me on my shipment?,closed
+T01479,9876500077,2027-03-03T09:00:00,whatsapp,where is my order?,open
+T01480,9876500078,2027-03-03T12:00:00,email,where is my order?,closed
+T01481,9876500079,2027-03-03T15:00:00,whatsapp,Can you update me on my shipment?,closed
+T01482,9876500080,2027-03-03T18:00:00,email,where is my order?,closed
+T01483,9876500081,2027-03-03T21:00:00,whatsapp,where is my order?,open
+T01484,9876500082,2027-03-04T00:00:00,email,Can you update me on my shipment?,closed
+T01485,9876500083,2027-03-04T03:00:00,whatsapp,where is my order?,closed
+T01486,9876500084,2027-03-04T06:00:00,email,where is my order?,closed
+T01487,9876500085,2027-03-04T09:00:00,whatsapp,Can you update me on my shipment?,open
+T01488,9876500086,2027-03-04T12:00:00,email,where is my order?,closed
+T01489,9876500087,2027-03-04T15:00:00,whatsapp,where is my order?,closed
+T01490,9876500088,2027-03-04T18:00:00,email,Can you update me on my shipment?,closed
+T01491,9876500089,2027-03-04T21:00:00,whatsapp,where is my order?,open
+T01492,9876500090,2027-03-05T00:00:00,email,where is my order?,closed
+T01493,9876500091,2027-03-05T03:00:00,whatsapp,Can you update me on my shipment?,closed
+T01494,9876500092,2027-03-05T06:00:00,email,where is my order?,closed
+T01495,9876500093,2027-03-05T09:00:00,whatsapp,where is my order?,open
+T01496,9876500094,2027-03-05T12:00:00,email,Can you update me on my shipment?,closed
+T01497,9876500095,2027-03-05T15:00:00,whatsapp,where is my order?,closed
+T01498,9876500096,2027-03-05T18:00:00,email,where is my order?,closed
+T01499,9876500097,2027-03-05T21:00:00,whatsapp,Can you update me on my shipment?,open
+T01500,9876500098,2027-03-06T00:00:00,email,where is my order?,closed

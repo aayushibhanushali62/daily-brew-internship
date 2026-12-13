@@ -1,0 +1,3 @@
+id: kb-006
+topic: brewing
+text: For hot brewing with Daily Brew instant coffee, use 1 teaspoon in 150–180 ml of hot, but not boiling, water and stir until dissolved.

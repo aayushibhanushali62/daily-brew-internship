@@ -1,0 +1,3 @@
+id: kb-011
+topic: offers
+text: Free shipping is available on prepaid orders above ₹999. Shipping charges, if applicable, are shown at checkout before payment.

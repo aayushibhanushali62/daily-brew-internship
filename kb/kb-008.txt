@@ -1,0 +1,3 @@
+id: kb-008
+topic: storage
+text: Unopened cold brew bottles should be kept refrigerated. Do not freeze them, because freezing can change flavor and pressure.

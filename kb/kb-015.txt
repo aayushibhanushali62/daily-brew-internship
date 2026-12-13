@@ -1,0 +1,3 @@
+id: kb-015
+topic: orders
+text: Return and replacement requests require the order number and product details. Support reviews eligibility and does not guarantee a refund in the chat.

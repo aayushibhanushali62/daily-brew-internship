@@ -1,0 +1,3 @@
+id: kb-020
+topic: allergen
+text: Customers with allergies should check the exact product label and ingredient list. Dairy or nut variants may contain allergens not present in the Classic Cold Brew.

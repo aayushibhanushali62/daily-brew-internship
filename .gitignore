@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+results_*.json
+*.log
+data/support.db
+__pycache__/
+*.py[cod]
+.streamlit/

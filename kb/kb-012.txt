@@ -1,0 +1,3 @@
+id: kb-012
+topic: products
+text: Daily Brew beans are a medium-roast blend with tasting notes of cocoa and caramel. Grind only what you need and keep the remaining beans sealed.

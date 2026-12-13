@@ -1,0 +1,3 @@
+id: kb-009
+topic: caffeine
+text: Caffeine sensitivity varies by person. Daily Brew does not recommend a personal caffeine limit; customers should consult a doctor for health-specific guidance.
