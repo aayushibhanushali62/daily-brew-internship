@@ -96,14 +96,25 @@ st.markdown(
         border-radius: 16px !important;
         box-shadow: 0 4px 14px #253c2d0b;
     }
-    [data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stExpander"]) {
-        border-left: 4px solid #71934f !important;
-        margin: 10px 0;
+    .ticket-card {
+        background: #fffefa;
+        border: 1px solid #dedfd2;
+        border-left: 5px solid #71934f;
+        border-radius: 15px;
+        box-shadow: 0 5px 16px #253c2d0d;
+        margin: 14px 0 0;
+        padding: 16px 18px;
         transition: box-shadow .18s ease, transform .18s ease;
     }
-    [data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stExpander"]):hover {
-        box-shadow: 0 9px 24px #253c2d16;
-        transform: translateY(-1px);
+    .ticket-card:hover {
+        box-shadow: 0 10px 24px #253c2d18;
+        transform: translateY(-2px);
+    }
+    .ticket-card.priority-attention {
+        border-left-color: #cf9140;
+    }
+    .ticket-card.priority-high {
+        border-left-color: #c65a42;
     }
     [data-testid="stExpander"] {
         border: 1px solid #e8e5d9 !important;
@@ -408,86 +419,77 @@ with inbox_tab:
                     f"{latest['created_at']}"
                 )
 
-            with st.container(border=True):
-                is_flagged = bool(flags)
-                status_class = (
-                    "open" if ticket["status"].lower() == "open" else "closed"
-                )
-                st.markdown(
-                    '<div class="ticket-heading">'
-                    '<span class="ticket-number">{}</span>'
-                    '<span class="ticket-chip channel-chip">{}</span>'
-                    '<span class="ticket-chip status-{}">{}</span>'
-                    '<span class="ticket-chip priority-chip {}">{}</span>'
-                    '</div>'.format(
-                        escape(str(ticket["ticket_id"])),
-                        escape(str(ticket["channel"]).title()),
-                        status_class,
-                        escape(str(ticket["status"].title())),
-                        "high" if "Shipped over 7 days" in flags else "",
-                        "Needs attention" if is_flagged else "Routine",
-                    ),
-                    unsafe_allow_html=True,
-                )
-                st.markdown(
-                    '<div class="ticket-subline">Customer phone: {}</div>'.format(
-                        escape(str(phone))
-                    ),
-                    unsafe_allow_html=True,
-                )
-                st.markdown(
-                    '<div class="ticket-message"><span class="message-label">'
-                    'Customer message</span>{}</div>'.format(
-                        escape(str(ticket["message"] or "No message provided"))
-                    ),
-                    unsafe_allow_html=True,
-                )
-                st.markdown(
-                    '<div class="ticket-order">'
-                    '<span><span class="order-label">Latest order</span>'
-                    '<strong>{}</strong> · {}</span>'
-                    '<span>{}</span></div>'.format(
-                        escape(str(latest["order_id"])) if latest else "No linked order",
-                        escape(str(latest["status"]).title()) if latest else "—",
-                        escape(str(latest["created_at"])) if latest else "",
-                    ),
-                    unsafe_allow_html=True,
-                )
-                if flags:
-                    st.markdown(
-                        '<div class="ticket-flags">⚑ {}</div>'.format(
-                            escape(flag_text)
-                        ),
-                        unsafe_allow_html=True,
-                    )
-                with st.expander("Reply actions and order details"):
-                    st.caption(latest_text)
-                    previous_reply = latest_logged_reply(ticket["ticket_id"])
-                    if previous_reply:
-                        st.info("Last logged reply: {}".format(previous_reply[0]))
-                    if ticket["status"].lower() == "open":
-                        with st.form("reply_form_" + ticket["ticket_id"]):
-                            reply_text = st.text_area(
-                                "Suggested reply · edit before logging",
-                                value=suggested_reply(latest),
-                                height=90,
-                                key="reply_" + ticket["ticket_id"],
-                            )
-                            submitted = st.form_submit_button(
-                                "Log reply locally",
-                                type="primary",
-                            )
-                        if submitted:
-                            try:
-                                reply_id = log_reply(ticket["ticket_id"], reply_text)
-                            except ValueError as exc:
-                                st.error(str(exc))
-                            else:
-                                st.success(
-                                    "Reply #{} saved. It was not sent externally.".format(
-                                        reply_id
-                                    )
+            is_flagged = bool(flags)
+            status_class = (
+                "open" if ticket["status"].lower() == "open" else "closed"
+            )
+            priority_class = (
+                "priority-high" if "Shipped over 7 days" in flags
+                else "priority-attention" if is_flagged
+                else "priority-normal"
+            )
+            card_html = (
+                '<article class="ticket-card {}">'
+                '<div class="ticket-heading">'
+                '<span class="ticket-number">{}</span>'
+                '<span class="ticket-chip channel-chip">{}</span>'
+                '<span class="ticket-chip status-{}">{}</span>'
+                '<span class="ticket-chip priority-chip {}">{}</span>'
+                '</div>'
+                '<div class="ticket-subline">Customer phone: {}</div>'
+                '<div class="ticket-message"><span class="message-label">'
+                'Customer message</span>{}</div>'
+                '<div class="ticket-order">'
+                '<span><span class="order-label">Latest order</span>'
+                '<strong>{}</strong> · {}</span><span>{}</span></div>'
+                '{}'
+                '</article>'
+            ).format(
+                priority_class,
+                escape(str(ticket["ticket_id"])),
+                escape(str(ticket["channel"]).title()),
+                status_class,
+                escape(str(ticket["status"].title())),
+                "high" if "Shipped over 7 days" in flags else "",
+                "Needs attention" if is_flagged else "Routine",
+                escape(str(phone)),
+                escape(str(ticket["message"] or "No message provided")),
+                escape(str(latest["order_id"])) if latest else "No linked order",
+                escape(str(latest["status"]).title()) if latest else "—",
+                escape(str(latest["created_at"])) if latest else "",
+                '<div class="ticket-flags">⚑ {}</div>'.format(
+                    escape(flag_text)
+                ) if flags else "",
+            )
+            st.markdown(card_html, unsafe_allow_html=True)
+            with st.expander("Reply actions and order details"):
+                st.caption(latest_text)
+                previous_reply = latest_logged_reply(ticket["ticket_id"])
+                if previous_reply:
+                    st.info("Last logged reply: {}".format(previous_reply[0]))
+                if ticket["status"].lower() == "open":
+                    with st.form("reply_form_" + ticket["ticket_id"]):
+                        reply_text = st.text_area(
+                            "Suggested reply · edit before logging",
+                            value=suggested_reply(latest),
+                            height=90,
+                            key="reply_" + ticket["ticket_id"],
+                        )
+                        submitted = st.form_submit_button(
+                            "Log reply locally",
+                            type="primary",
+                        )
+                    if submitted:
+                        try:
+                            reply_id = log_reply(ticket["ticket_id"], reply_text)
+                        except ValueError as exc:
+                            st.error(str(exc))
+                        else:
+                            st.success(
+                                "Reply #{} saved. It was not sent externally.".format(
+                                    reply_id
                                 )
+                            )
 
 with orders_tab:
     st.subheader("Customer orders")

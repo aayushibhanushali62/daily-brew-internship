@@ -46,7 +46,7 @@ The sample CSVs are expanded to 1,000 orders and 1,000 tickets. Search first mat
 - shipped more than 7 days ago and still not delivered;
 - customers with more than one open ticket.
 
-The Streamlit dashboard includes open/overdue/repeat-ticket summary metrics, ticket status and flagged-only filters, and paginated collapsible ticket cards. Search filters tickets by ticket ID, phone, or message text and includes tickets associated with a matching order. “Log reply (demo only)” persists the edited reply in SQLite for audit/demo purposes; it does not send an external email or WhatsApp message.
+The Streamlit dashboard includes open/overdue/repeat-ticket summary metrics, ticket status and flagged-only filters, and paginated ticket cards. Each ticket appears in its own bordered card with the customer message, status, channel, latest order, and any flags; reply editing is in the expandable action area. Search filters tickets by ticket ID, phone, or message text and includes tickets associated with a matching order. “Log reply (demo only)” persists the edited reply in SQLite for audit/demo purposes; it does not send an external email or WhatsApp message.
 
 ## Part B results
 
