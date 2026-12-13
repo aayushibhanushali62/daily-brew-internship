@@ -117,13 +117,13 @@ st.markdown(
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
-        margin: 2px 0 8px;
+        gap: 9px;
+        margin: 2px 0 10px;
     }
     .ticket-number {
         color: var(--brew-green);
         font-weight: 750;
-        font-size: 17px;
+        font: 750 18px/1.2 Arial, sans-serif;
         letter-spacing: .01em;
     }
     .ticket-chip {
@@ -149,15 +149,58 @@ st.markdown(
     .ticket-subline {
         color: var(--brew-muted);
         font: 13px/1.5 Arial, sans-serif;
-        margin: 0 0 8px;
+        margin: 0 0 11px;
+    }
+    .ticket-message {
+        background: #f7f7ef;
+        border: 1px solid #e8e9dc;
+        border-left: 3px solid #a6b887;
+        border-radius: 0 12px 12px 0;
+        color: #263c2d;
+        padding: 12px 14px;
+        margin: 8px 0 12px;
+        font: 14px/1.55 Arial, sans-serif;
+        overflow-wrap: anywhere;
+    }
+    .message-label, .order-label {
+        color: #778477;
+        display: block;
+        font: 700 10px/1.3 Arial, sans-serif;
+        letter-spacing: .1em;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+    }
+    .ticket-order {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 16px;
+        border-top: 1px solid #eeede4;
+        padding-top: 10px;
+        color: #617267;
+        font: 12px/1.4 Arial, sans-serif;
+    }
+    .ticket-order strong { color: #294d38; }
+    .priority-chip {
+        color: #783d20;
+        background: #f8e6d5;
+        border: 1px solid #efd4bb;
+    }
+    .priority-chip.high {
+        color: #7e2e25;
+        background: #fbe2dc;
+        border-color: #efc5bb;
     }
     .ticket-flags {
         color: #8a4823;
         background: #f8e9d8;
-        border-radius: 8px;
-        padding: 7px 10px;
-        margin: 6px 0 10px;
+        border-radius: 9px;
+        padding: 8px 10px;
+        margin: 8px 0 10px;
         font: 600 12px/1.4 Arial, sans-serif;
+    }
+    [data-testid="stExpander"] summary {
+        font-weight: 650;
     }
     [data-testid="stTabs"] button[role="tab"] {
         color: var(--brew-muted) !important;
@@ -366,22 +409,47 @@ with inbox_tab:
                 )
 
             with st.container(border=True):
+                is_flagged = bool(flags)
+                status_class = (
+                    "open" if ticket["status"].lower() == "open" else "closed"
+                )
                 st.markdown(
                     '<div class="ticket-heading">'
                     '<span class="ticket-number">{}</span>'
                     '<span class="ticket-chip channel-chip">{}</span>'
                     '<span class="ticket-chip status-{}">{}</span>'
+                    '<span class="ticket-chip priority-chip {}">{}</span>'
                     '</div>'.format(
                         escape(str(ticket["ticket_id"])),
-                        escape(str(ticket["channel"])),
-                        "open" if ticket["status"].lower() == "open" else "closed",
+                        escape(str(ticket["channel"]).title()),
+                        status_class,
                         escape(str(ticket["status"].title())),
+                        "high" if "Shipped over 7 days" in flags else "",
+                        "Needs attention" if is_flagged else "Routine",
                     ),
                     unsafe_allow_html=True,
                 )
                 st.markdown(
                     '<div class="ticket-subline">Customer phone: {}</div>'.format(
                         escape(str(phone))
+                    ),
+                    unsafe_allow_html=True,
+                )
+                st.markdown(
+                    '<div class="ticket-message"><span class="message-label">'
+                    'Customer message</span>{}</div>'.format(
+                        escape(str(ticket["message"] or "No message provided"))
+                    ),
+                    unsafe_allow_html=True,
+                )
+                st.markdown(
+                    '<div class="ticket-order">'
+                    '<span><span class="order-label">Latest order</span>'
+                    '<strong>{}</strong> · {}</span>'
+                    '<span>{}</span></div>'.format(
+                        escape(str(latest["order_id"])) if latest else "No linked order",
+                        escape(str(latest["status"]).title()) if latest else "—",
+                        escape(str(latest["created_at"])) if latest else "",
                     ),
                     unsafe_allow_html=True,
                 )
@@ -392,8 +460,7 @@ with inbox_tab:
                         ),
                         unsafe_allow_html=True,
                     )
-                with st.expander(ticket["message"] or "Open ticket details"):
-                    st.markdown("**Latest order**")
+                with st.expander("Reply actions and order details"):
                     st.caption(latest_text)
                     previous_reply = latest_logged_reply(ticket["ticket_id"])
                     if previous_reply:
