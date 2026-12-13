@@ -1,5 +1,4 @@
 import sqlite3
-from datetime import datetime
 
 import pandas as pd
 import streamlit as st
@@ -23,15 +22,103 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stApp { background: #f7f3e8; color: #173f2d; }
-    h1, h2, h3 { color: #173f2d; }
-    .announcement {
-        background: #173f2d; color: white; text-align: center;
-        padding: 8px 16px; border-radius: 999px; margin-bottom: 12px;
+    :root {
+        --brew-green: #174b37;
+        --brew-ink: #20362a;
+        --brew-muted: #68796e;
+        --brew-cream: #f6f3e9;
+        --brew-border: #dfdfd1;
     }
-    div[data-testid="stDataFrame"] {
-        border: 1px solid #ded8c8; border-radius: 14px;
-        background: white;
+    .stApp, [data-testid="stAppViewContainer"] {
+        background: var(--brew-cream);
+        color: var(--brew-ink);
+    }
+    .stAppHeader { background: transparent; }
+    h1, h2, h3, p, label, [data-testid="stMetricLabel"] {
+        color: var(--brew-ink) !important;
+    }
+    h1 { letter-spacing: -0.04em; font-weight: 700; }
+    h2, h3 { letter-spacing: -0.02em; }
+    [data-testid="stCaptionContainer"], .stCaption {
+        color: var(--brew-muted) !important;
+    }
+    [data-baseweb="input"] > div,
+    [data-baseweb="textarea"] > div,
+    [data-baseweb="select"] > div {
+        background: #fffefa !important;
+        border: 1px solid var(--brew-border) !important;
+        border-radius: 12px !important;
+        color: var(--brew-ink) !important;
+    }
+    input, textarea, [data-baseweb="select"] *, [data-baseweb="input"] * {
+        color: var(--brew-ink) !important;
+        -webkit-text-fill-color: var(--brew-ink) !important;
+    }
+    input::placeholder, textarea::placeholder {
+        color: #849087 !important;
+        -webkit-text-fill-color: #849087 !important;
+    }
+    [data-testid="stFormSubmitButton"] button,
+    [data-testid="stButton"] button {
+        background: var(--brew-green) !important;
+        color: #fff !important;
+        -webkit-text-fill-color: #fff !important;
+        border: 1px solid var(--brew-green) !important;
+        border-radius: 999px !important;
+        font-weight: 650 !important;
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+    [data-testid="stFormSubmitButton"] button *,
+    [data-testid="stButton"] button * {
+        color: #fff !important;
+        -webkit-text-fill-color: #fff !important;
+    }
+    [data-testid="stFormSubmitButton"] button:hover,
+    [data-testid="stButton"] button:hover {
+        background: #24654b !important;
+        border-color: #24654b !important;
+        color: white !important;
+        transform: translateY(-1px);
+        box-shadow: 0 5px 14px #174b3728;
+    }
+    [data-testid="stMetric"] {
+        background: #fffefa;
+        border: 1px solid var(--brew-border);
+        border-radius: 16px;
+        padding: 14px 18px;
+        box-shadow: 0 4px 14px #253c2d0b;
+    }
+    [data-testid="stMetricValue"] { color: var(--brew-green) !important; }
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background: #fffefa;
+        border-color: var(--brew-border) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 14px #253c2d0b;
+    }
+    [data-testid="stTabs"] button[role="tab"] {
+        color: var(--brew-muted) !important;
+        font-weight: 650;
+    }
+    [data-testid="stTabs"] button[aria-selected="true"] {
+        color: var(--brew-green) !important;
+        border-bottom-color: var(--brew-green) !important;
+    }
+    [data-baseweb="tab-highlight"] {
+        background-color: var(--brew-green) !important;
+    }
+    [data-testid="stDataFrame"] {
+        border: 1px solid var(--brew-border);
+        border-radius: 14px;
+        background: #fffefa;
+    }
+    .announcement {
+        background: var(--brew-green); color: white; text-align: center;
+        padding: 9px 16px; border-radius: 999px; margin-bottom: 12px;
+        font-size: 13px; letter-spacing: .02em;
+    }
+    .page-subtitle { color: var(--brew-muted); margin-top: -12px; }
+    @media (max-width: 700px) {
+        .block-container { padding: 1.1rem 1rem 2rem; }
     }
     </style>
     """,
@@ -105,11 +192,14 @@ orders = load_orders()
 tickets = load_tickets()
 
 st.markdown(
-    '<div class="announcement"><b>Daily Brew support desk</b>'
-    ' · Ships in 1–2 working days</div>',
+    '<div class="announcement">DAILY BREW &nbsp; · &nbsp; SUPPORT OPERATIONS</div>',
     unsafe_allow_html=True,
 )
-st.title("Support orders")
+st.title("Support workspace")
+st.markdown(
+    '<p class="page-subtitle">A clear view of customer orders, open conversations, and delivery follow-ups.</p>',
+    unsafe_allow_html=True,
+)
 
 with st.form("support_search"):
     st.text_input(
@@ -117,13 +207,12 @@ with st.form("support_search"):
         placeholder="Phone, order ID, AWB, ticket ID, or ticket text",
         key="support_search_query",
     )
-    st.form_submit_button("Search")
+    st.form_submit_button("Search", type="primary")
 
 query = st.session_state.get("support_search_query", "")
 
 order_results = search_orders(orders, query)
 
-st.subheader("Open tickets")
 all_ticket_rows = tickets.to_dict("records")
 related_phones = (
     order_results["customer_phone"].astype(str).unique().tolist()
@@ -139,104 +228,146 @@ counts = open_ticket_counts([
     if ticket["status"].lower() == "open"
 ])
 
-if not ticket_results:
-    st.info("No matching tickets. Search by ticket ID, customer phone, or words from the ticket message.")
-else:
-    st.caption("{} matching ticket(s)".format(len(ticket_results)))
-    page_size = 25
-    page_count = (len(ticket_results) + page_size - 1) // page_size
-    page = st.selectbox("Ticket page", range(1, page_count + 1))
-    start = (page - 1) * page_size
-    for ticket in ticket_results[start:start + page_size]:
-        phone = ticket["customer_phone"]
-        customer_orders = orders[
-            orders["customer_phone"].astype(str) == str(phone)
-        ].copy()
+orders_by_phone = {}
+ordered = orders.assign(_created=pd.to_datetime(orders["created_at"])).sort_values(
+    "_created", ascending=False
+)
+for row in ordered.drop_duplicates("customer_phone").to_dict("records"):
+    orders_by_phone[str(row["customer_phone"])] = row
 
-        if customer_orders.empty:
-            latest = None
-        else:
-            customer_orders["created_at"] = pd.to_datetime(
-                customer_orders["created_at"]
+overdue_count = sum(
+    shipped_over_7_days(row)
+    for row in orders.to_dict("records")
+)
+multiple_ticket_customers = sum(
+    count > 1 for count in counts.values()
+)
+metric_cols = st.columns(3)
+metric_cols[0].metric(
+    "Open tickets",
+    sum(ticket["status"].lower() == "open" for ticket in all_ticket_rows),
+)
+metric_cols[1].metric("Overdue shipments", overdue_count)
+metric_cols[2].metric("Customers with repeat tickets", multiple_ticket_customers)
+
+inbox_tab, orders_tab = st.tabs(["Ticket inbox", "Orders"])
+with inbox_tab:
+    st.subheader("Ticket inbox")
+    control_cols = st.columns([1, 1, 2])
+    status_filter = control_cols[0].selectbox(
+        "Ticket status", ["Open tickets", "All statuses"]
+    )
+    flagged_only = control_cols[1].checkbox("Flagged only")
+    control_cols[2].caption(
+        "Search by ticket ID, message, phone, order ID, or AWB."
+    )
+
+    if status_filter == "Open tickets":
+        ticket_results = [
+            ticket for ticket in ticket_results
+            if ticket["status"].lower() == "open"
+        ]
+    if flagged_only:
+        ticket_results = [
+            ticket for ticket in ticket_results
+            if counts.get(ticket["customer_phone"], 0) > 1
+            or shipped_over_7_days(
+                orders_by_phone.get(str(ticket["customer_phone"]))
             )
-            latest_row = customer_orders.sort_values(
-                "created_at", ascending=False
-            ).iloc[0]
-            latest = latest_row.to_dict()
+        ]
 
-        flags = []
-        if counts.get(phone, 0) > 1:
-            flags.append("Multiple open tickets")
-        if latest and shipped_over_7_days(latest):
-            flags.append("Shipped over 7 days")
-        flag_text = " · ".join(flags) if flags else "No active flags"
+    if not ticket_results:
+        st.info("No tickets match these filters. Try a different search or status.")
+    else:
+        st.caption("{} matching ticket(s)".format(len(ticket_results)))
+        page_size = 25
+        page_count = (len(ticket_results) + page_size - 1) // page_size
+        page = st.selectbox("Ticket page", range(1, page_count + 1))
+        start = (page - 1) * page_size
+        for ticket in ticket_results[start:start + page_size]:
+            phone = ticket["customer_phone"]
+            latest = orders_by_phone.get(str(phone))
+            flags = []
+            if counts.get(phone, 0) > 1:
+                flags.append("Multiple open tickets")
+            if latest and shipped_over_7_days(latest):
+                flags.append("Shipped over 7 days")
+            flag_text = " · ".join(flags) if flags else "No active flags"
 
-        latest_text = "No linked order found"
-        if latest:
-            latest_text = (
-                f"{latest['order_id']} · {latest['status']} · "
-                f"{latest['created_at']}"
-            )
-
-        st.markdown(
-            f"**{ticket['ticket_id']}** · {phone} · "
-            f"{ticket['channel']} · {ticket['status']} · **{flag_text}**"
-        )
-        st.write(ticket["message"])
-        st.caption(latest_text)
-        previous_reply = latest_logged_reply(ticket["ticket_id"])
-        if previous_reply:
-            st.caption("Last locally logged reply: {}".format(previous_reply[0]))
-        if ticket["status"].lower() == "open":
-            with st.form("reply_form_" + ticket["ticket_id"]):
-                reply_text = st.text_area(
-                    "Edit suggested reply",
-                    value=suggested_reply(latest),
-                    height=90,
-                    key="reply_" + ticket["ticket_id"],
+            latest_text = "No linked order found"
+            if latest:
+                latest_text = (
+                    f"{latest['order_id']} · {latest['status']} · "
+                    f"{latest['created_at']}"
                 )
-                submitted = st.form_submit_button("Log reply (demo only)")
-            if submitted:
-                try:
-                    reply_id = log_reply(ticket["ticket_id"], reply_text)
-                except ValueError as exc:
-                    st.error(str(exc))
-                else:
-                    st.success(
-                        "Reply #{} recorded locally. It was not sent to the customer.".format(
-                            reply_id
-                        )
-                    )
 
-st.subheader("Customer orders")
-if order_results.empty:
-    st.warning("No orders found.")
-else:
-    display = order_results.copy()
-    display["created_at"] = display["created_at"].astype(str)
-    display["flag"] = display.apply(
-        lambda row: (
-            "Shipped over 7 days"
-            if shipped_over_7_days(row.to_dict())
-            else ""
-        ),
-        axis=1,
-    )
-    st.dataframe(
-        display[
-            [
-                "order_id",
-                "customer_name",
-                "customer_phone",
-                "status",
-                "courier",
-                "awb",
-                "created_at",
-                "items",
-                "total",
-                "flag",
-            ]
-        ],
-        use_container_width=True,
-        hide_index=True,
-    )
+            with st.container(border=True):
+                st.markdown(
+                    f"**{ticket['ticket_id']}** &nbsp; · &nbsp; "
+                    f"{ticket['channel']} &nbsp; · &nbsp; **{ticket['status'].title()}**"
+                )
+                st.caption(
+                    "{} · {}".format(phone, flag_text)
+                )
+                with st.expander(ticket["message"] or "Open ticket details"):
+                    st.caption(latest_text)
+                    previous_reply = latest_logged_reply(ticket["ticket_id"])
+                    if previous_reply:
+                        st.info("Last logged reply: {}".format(previous_reply[0]))
+                    if ticket["status"].lower() == "open":
+                        with st.form("reply_form_" + ticket["ticket_id"]):
+                            reply_text = st.text_area(
+                                "Suggested reply · edit before logging",
+                                value=suggested_reply(latest),
+                                height=90,
+                                key="reply_" + ticket["ticket_id"],
+                            )
+                            submitted = st.form_submit_button(
+                                "Log reply locally",
+                                type="primary",
+                            )
+                        if submitted:
+                            try:
+                                reply_id = log_reply(ticket["ticket_id"], reply_text)
+                            except ValueError as exc:
+                                st.error(str(exc))
+                            else:
+                                st.success(
+                                    "Reply #{} saved. It was not sent externally.".format(
+                                        reply_id
+                                    )
+                                )
+
+with orders_tab:
+    st.subheader("Customer orders")
+    if order_results.empty:
+        st.info("Search by phone, order ID, or AWB to find customer orders.")
+    else:
+        display = order_results.copy()
+        display["created_at"] = display["created_at"].astype(str)
+        display["flag"] = display.apply(
+            lambda row: (
+                "Shipped over 7 days"
+                if shipped_over_7_days(row.to_dict())
+                else ""
+            ),
+            axis=1,
+        )
+        st.dataframe(
+            display[
+                [
+                    "order_id",
+                    "customer_name",
+                    "customer_phone",
+                    "status",
+                    "courier",
+                    "awb",
+                    "created_at",
+                    "items",
+                    "total",
+                    "flag",
+                ]
+            ],
+            use_container_width=True,
+            hide_index=True,
+        )
