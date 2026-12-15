@@ -9,13 +9,13 @@ This submission implements **mandatory Part B** and **Part C** (the support “W
 Requirements: Python 3.10+.
 
 ```bash
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python generate_data.py
-python support_tool.py
-streamlit run streamlit_app.py
+python -m streamlit run streamlit_app.py
 ```
 
-Open `http://127.0.0.1:8501` for the Streamlit dashboard. The standalone HTTP fallback uses port `8000`. Search by phone, order ID, or AWB. CLI search:
+Open `http://127.0.0.1:8501` for the Streamlit dashboard. Search by phone, order ID, AWB, ticket ID, or ticket text. The standalone HTTP fallback runs with `python support_tool.py` on port `8000`. CLI search:
 
 ```bash
 python support_tool.py 9876500011
@@ -50,16 +50,25 @@ The Streamlit dashboard includes open/overdue/repeat-ticket summary metrics, tic
 
 ## Part B results
 
-Real numbers in `results_baseline.json` and `results_mine.json` are generated only when a provider is configured. They are not yet real measurements until the benchmark commands have been run with a valid key.
+No provider key was configured for this project run, so real LLM benchmark measurements and manual answer-quality scores are **not available**. They have not been fabricated. The benchmark commands write `results_baseline.json` and `results_mine.json` only after successful provider calls.
 
-| Version | Avg input tokens | Avg output tokens | Estimated cost / 1,000 questions (₹) | Avg latency (s) | Good answers |
+| Version | Avg input tokens | Avg output tokens | Est. cost / 1,000 questions (₹) | Avg latency (s) | Good answers |
 |---|---:|---:|---:|---:|---:|
-| Baseline | Run `python baseline.py` | Run `python baseline.py` | Fill provider prices and run `python benchmark.py` | Run `python baseline.py` | Hand score 15 answers |
-| Mine | Run `python mine.py` | Run `python mine.py` | Fill provider prices and run `python benchmark.py` | Run `python mine.py` | Hand score 15 answers |
+| Baseline | Not measured | Not measured | Not measured | Not measured | Not scored |
+| Mine | Not measured | Not measured | Not measured | Not measured | Not scored |
+
+Project verification: **18 automated tests passed**. The Streamlit dashboard was launched and visually checked. These checks do not substitute for the missing provider benchmark or manual answer-quality scoring.
 
 Cost formula: `(avg input tokens × input price per million + avg output tokens × output price per million) × 1000 / 1,000,000 × INR conversion rate`. Enter the exact provider prices and the actual provider currency conversion used. For a configured OpenAI-compatible model, update this table from the JSON outputs.
 
 Measurement caveat: token counts come from `usage.prompt_tokens` and `usage.completion_tokens` in the provider response. `benchmark.py` must not be described as measured until the provider runs succeed.
+
+## What I would do with another week
+
+1. Configure a low-cost provider, run both 15-question benchmark passes, hand-score each answer against `eval/expected.md`, and replace the “Not measured” cells with recorded values and the exact model pricing.
+2. Expand tests for Hinglish retrieval, ambiguous queries, unsupported topics, and medical/order safety; review every low-scoring response.
+3. Add a real, permissioned support integration only after defining authentication, delivery failure handling, and audit requirements. The current reply action is local demo logging, not message delivery.
+4. Validate the dashboard with support users, refine the queue filters, and package a repeatable deployment with sample data separated from production data.
 
 ## 100,000-order search
 

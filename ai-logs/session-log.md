@@ -1,11 +1,10 @@
 # AI Session Log
 
-The conversation log below records the implementation approach used for this repository.
+This file is an activity summary, not a raw event export. A selected transcript excerpt copied from the actual Copilot conversation is in [`copilot-transcript-excerpt.md`](copilot-transcript-excerpt.md). It omits tool payloads and is not a complete export.
 
-1. Read the attached assignment and selected mandatory Part B plus Part C.
-2. Created root AI instructions, KB entries, baseline and retrieval implementations.
-3. Added 15 eval questions and expected-answer criteria.
-4. Added OpenAI-compatible provider support and a clearly labeled deterministic demo fallback.
-5. Generated approximately 1,000 orders and 1,000 tickets from the supplied sample rows.
-6. Built search, ticket replies, overdue flags, and repeat-open-ticket flags.
-7. Added focused unit tests and run instructions.
+- The user supplied the Daily Brew take-home assignment and selected Part B + Part C.
+- The AI created the knowledge base, evaluation set, baseline, BM25-style retrieval, fixed order-status replies, cache, provider interface, SQLite data layer, and Streamlit support dashboard in stages.
+- Browser verification caught a CSS interpolation error and a Pandas timestamp type error; both were corrected and tested.
+- The user pointed out missing ticket search and insufficient UI styling. Ticket search/reply logging and separate ticket cards were added after that feedback.
+- The current automated suite has 18 passing tests.
+- No provider key was configured, so no real LLM benchmark or answer-quality score is claimed.
