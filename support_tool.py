@@ -2,7 +2,7 @@ import csv
 import json
 import sqlite3
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -53,15 +53,38 @@ def parse_time(value):
 
 def search_orders(query):
     query = str(query).strip().lower()
+    if not query:
+        if database_available():
+            connection = sqlite3.connect(DB_PATH)
+            connection.row_factory = sqlite3.Row
+            rows = [dict(row) for row in connection.execute(
+                "SELECT * FROM orders ORDER BY created_at DESC LIMIT 20"
+            )]
+            connection.close()
+            return rows
+        orders = read_csv(ORDERS_PATH)
+        return sorted(
+            orders, key=lambda order: parse_time(order["created_at"]), reverse=True
+        )[:20]
+
     if database_available():
         connection = sqlite3.connect(DB_PATH)
         connection.row_factory = sqlite3.Row
+        identifier = query.upper()
         direct = [dict(row) for row in connection.execute(
-            """SELECT * FROM orders
-               WHERE lower(order_id) LIKE ? OR lower(awb) LIKE ? OR customer_phone = ?
-               LIMIT 100""",
-            ("%" + query + "%", "%" + query + "%", query),
+            "SELECT * FROM orders WHERE order_id = ?",
+            (identifier,),
         )]
+        if not direct:
+            direct = [dict(row) for row in connection.execute(
+                "SELECT * FROM orders WHERE awb = ?",
+                (identifier,),
+            )]
+        if not direct:
+            direct = [dict(row) for row in connection.execute(
+                "SELECT * FROM orders WHERE customer_phone = ?",
+                (query,),
+            )]
         if direct:
             phones = {row["customer_phone"] for row in direct}
             placeholders = ",".join("?" for _ in phones)
@@ -82,9 +105,9 @@ def search_orders(query):
     orders = read_csv(ORDERS_PATH)
     matched = [
         order for order in orders
-        if query in order["order_id"].lower()
-        or query == order["customer_phone"].lower()
-        or query in order["awb"].lower()
+        if query.upper() == order["order_id"].upper()
+        or query == order["customer_phone"]
+        or query.upper() == order["awb"].upper()
     ]
     if matched:
         phones = {order["customer_phone"] for order in matched}
@@ -95,9 +118,59 @@ def search_orders(query):
 def shipped_over_7_days(order, now=None):
     if order["status"] != "shipped":
         return False
-    now = now or datetime(2026, 12, 14)
+    now = now or datetime.now()
     created = parse_time(order["created_at"])
-    return (now - created).days > 7
+    return created < now - timedelta(days=7)
+
+
+def latest_orders_by_phone(phones):
+    phones = {str(phone) for phone in phones}
+    if not phones:
+        return {}
+    if not database_available():
+        orders = read_csv(ORDERS_PATH)
+        latest = {}
+        for order in sorted(
+            orders, key=lambda row: parse_time(row["created_at"]), reverse=True
+        ):
+            latest.setdefault(str(order["customer_phone"]), order)
+        return {phone: latest[phone] for phone in phones if phone in latest}
+
+    connection = sqlite3.connect(DB_PATH)
+    connection.row_factory = sqlite3.Row
+    placeholders = ",".join("?" for _ in phones)
+    rows = connection.execute(
+        "SELECT * FROM orders WHERE customer_phone IN ({}) "
+        "ORDER BY customer_phone, created_at DESC".format(placeholders),
+        tuple(phones),
+    )
+    latest = {}
+    for row in rows:
+        order = dict(row)
+        latest.setdefault(str(order["customer_phone"]), order)
+    connection.close()
+    return latest
+
+
+def overdue_order_count(now=None):
+    now = now or datetime.now()
+    cutoff = (now - timedelta(days=7)).isoformat()
+    if not database_available():
+        return sum(
+            order["status"] == "shipped"
+            and parse_time(order["created_at"]) < now - timedelta(days=7)
+            for order in read_csv(ORDERS_PATH)
+        )
+
+    connection = sqlite3.connect(DB_PATH)
+    try:
+        return connection.execute(
+            "SELECT COUNT(*) FROM orders "
+            "WHERE status = 'shipped' AND created_at < ?",
+            (cutoff,),
+        ).fetchone()[0]
+    finally:
+        connection.close()
 
 
 def suggested_reply(order):
@@ -167,19 +240,16 @@ def log_reply(ticket_id, body, db_path=DB_PATH):
 
 
 def ticket_rows():
-    orders = read_orders()
     tickets = read_tickets()
     counts = open_ticket_counts(tickets)
+    orders_by_phone = latest_orders_by_phone(
+        ticket["customer_phone"] for ticket in tickets
+    )
     rows = []
     for ticket in tickets:
         if ticket["status"] != "open":
             continue
-        customer_orders = [
-            order for order in orders
-            if order["customer_phone"] == ticket["customer_phone"]
-        ]
-        customer_orders.sort(key=lambda order: parse_time(order["created_at"]), reverse=True)
-        latest = customer_orders[0] if customer_orders else None
+        latest = orders_by_phone.get(str(ticket["customer_phone"]))
         rows.append({
             "ticket": ticket,
             "latest_order": latest,
@@ -261,7 +331,7 @@ class Handler(BaseHTTPRequestHandler):
             )
 
         order_html = ""
-        orders = search_orders(query) if query else read_orders()[:20]
+        orders = search_orders(query)
         for order in orders:
             flag = "shipped over 7 days" if shipped_over_7_days(order) else ""
             order_html += "<tr><td>{}</td><td>{}<br>{}</td><td>{}</td><td>{}<br>{}</td><td>{}</td><td>{}</td></tr>".format(

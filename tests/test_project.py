@@ -1,7 +1,7 @@
 import csv
 import os
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timedelta
 import pandas as pd
 import tempfile
 import unittest
@@ -182,6 +182,48 @@ class SupportToolTests(unittest.TestCase):
         self.assertIn("idx_orders_phone", indexes)
         self.assertIn("idx_orders_order_id", indexes)
         self.assertIn("idx_orders_awb", indexes)
+        self.assertIn("idx_orders_phone_created", indexes)
+        self.assertIn("idx_orders_status_created", indexes)
+        self.assertIn("idx_orders_created", indexes)
+
+    def test_order_search_uses_awb_index(self):
+        connection = sqlite3.connect("data/support.db")
+        try:
+            plan = connection.execute(
+                "EXPLAIN QUERY PLAN SELECT * FROM orders WHERE awb = ?",
+                ("DL883201",),
+            ).fetchall()
+        finally:
+            connection.close()
+        self.assertTrue(any("idx_orders_awb" in row[3] for row in plan))
+        rows = support_tool.search_orders("dl883201")
+        self.assertIn("DB10231", {row["order_id"] for row in rows})
+        self.assertEqual({row["customer_phone"] for row in rows}, {"9876500011"})
+
+    def test_dashboard_queries_use_customer_and_status_indexes(self):
+        connection = sqlite3.connect("data/support.db")
+        try:
+            phone_plan = connection.execute(
+                """EXPLAIN QUERY PLAN
+                   SELECT * FROM orders WHERE customer_phone IN (?)
+                   ORDER BY customer_phone, created_at DESC""",
+                ("9876500011",),
+            ).fetchall()
+            status_plan = connection.execute(
+                """EXPLAIN QUERY PLAN
+                   SELECT COUNT(*) FROM orders
+                   WHERE status = 'shipped' AND created_at < ?""",
+                ("2026-12-08T00:00:00",),
+            ).fetchall()
+            latest_plan = connection.execute(
+                """EXPLAIN QUERY PLAN
+                   SELECT * FROM orders ORDER BY created_at DESC LIMIT 20"""
+            ).fetchall()
+        finally:
+            connection.close()
+        self.assertTrue(any("idx_orders_phone_created" in row[3] for row in phone_plan))
+        self.assertTrue(any("idx_orders_status_created" in row[3] for row in status_plan))
+        self.assertTrue(any("idx_orders_created" in row[3] for row in latest_plan))
 
     def test_customer_search_expands_by_phone(self):
         rows = support_tool.search_orders("9876500011")
@@ -189,9 +231,29 @@ class SupportToolTests(unittest.TestCase):
         self.assertEqual(len({row["customer_phone"] for row in rows}), 1)
 
     def test_search_by_order_id(self):
-        rows = support_tool.search_orders("DB10231")
+        rows = support_tool.search_orders("db10231")
         self.assertTrue(rows)
         self.assertIn("DB10231", {row["order_id"] for row in rows})
+        self.assertEqual(
+            rows,
+            sorted(
+                rows,
+                key=lambda row: support_tool.parse_time(row["created_at"]),
+                reverse=True,
+            ),
+        )
+
+    def test_latest_orders_are_selected_from_customer_index(self):
+        phone = "9876500011"
+        latest = support_tool.latest_orders_by_phone([phone])
+        expected = max(
+            (
+                order for order in support_tool.read_orders()
+                if order["customer_phone"] == phone
+            ),
+            key=lambda order: support_tool.parse_time(order["created_at"]),
+        )
+        self.assertEqual(latest[phone]["order_id"], expected["order_id"])
 
     def test_reply_by_status(self):
         self.assertIn("packed", support_tool.suggested_reply({"status": "packed"}).lower())
@@ -206,6 +268,20 @@ class SupportToolTests(unittest.TestCase):
         self.assertFalse(support_tool.shipped_over_7_days({
             "status": "delivered", "created_at": "2026-11-20T10:12:00",
         }))
+        now = datetime(2026, 12, 15, 12)
+        self.assertTrue(support_tool.shipped_over_7_days({
+            "status": "shipped", "created_at": "2026-12-08T11:59:59",
+        }, now=now))
+        self.assertFalse(support_tool.shipped_over_7_days({
+            "status": "shipped", "created_at": "2026-12-08T12:00:00",
+        }, now=now))
+        expected = sum(
+            order["status"] == "shipped"
+            and support_tool.parse_time(order["created_at"])
+            < now - timedelta(days=7)
+            for order in support_tool.read_orders()
+        )
+        self.assertEqual(support_tool.overdue_order_count(now), expected)
 
 
 if __name__ == "__main__":

@@ -7,8 +7,11 @@ import streamlit as st
 from support_tool import (
     DB_PATH,
     filter_tickets,
+    latest_orders_by_phone,
     log_reply,
     open_ticket_counts,
+    overdue_order_count,
+    search_orders as find_orders,
     shipped_over_7_days,
     suggested_reply,
 )
@@ -245,12 +248,6 @@ st.markdown(
 
 
 @st.cache_data(ttl=10)
-def load_orders():
-    with sqlite3.connect(DB_PATH) as connection:
-        return pd.read_sql_query("SELECT * FROM orders", connection)
-
-
-@st.cache_data(ttl=10)
 def load_tickets():
     with sqlite3.connect(DB_PATH) as connection:
         return pd.read_sql_query("SELECT * FROM tickets", connection)
@@ -274,39 +271,6 @@ def latest_logged_reply(ticket_id):
     return row
 
 
-def search_orders(orders, query):
-    query = str(query).strip()
-    if not query:
-        return orders.head(20).copy()
-
-    lowered = query.lower()
-    direct = orders[
-        orders["order_id"].str.lower().str.contains(lowered, na=False)
-        | orders["awb"].fillna("").str.lower().str.contains(lowered, na=False)
-        | (orders["customer_phone"].astype(str) == query)
-    ]
-
-    if direct.empty:
-        direct = orders[
-            orders["customer_phone"].astype(str).str.contains(query, na=False)
-        ]
-
-    if direct.empty:
-        return direct
-
-    phones = direct["customer_phone"].unique()
-    customer_orders = orders[
-        orders["customer_phone"].isin(phones)
-    ].copy()
-    customer_orders["created_at"] = pd.to_datetime(
-        customer_orders["created_at"]
-    )
-    return customer_orders.sort_values(
-        "created_at", ascending=False
-    )
-
-
-orders = load_orders()
 tickets = load_tickets()
 
 st.markdown(
@@ -322,19 +286,19 @@ st.markdown(
 with st.form("support_search"):
     st.text_input(
         "Search orders and tickets",
-        placeholder="Phone, order ID, AWB, ticket ID, or ticket text",
+        placeholder="Full phone, order ID, AWB, ticket ID, or ticket text",
         key="support_search_query",
     )
     st.form_submit_button("Search", type="primary")
 
 query = st.session_state.get("support_search_query", "")
 
-order_results = search_orders(orders, query)
+order_results = pd.DataFrame(find_orders(query))
 
 all_ticket_rows = tickets.to_dict("records")
 related_phones = (
     order_results["customer_phone"].astype(str).unique().tolist()
-    if query.strip() else []
+    if query.strip() and not order_results.empty else []
 )
 ticket_results = filter_tickets(
     all_ticket_rows,
@@ -346,17 +310,10 @@ counts = open_ticket_counts([
     if ticket["status"].lower() == "open"
 ])
 
-orders_by_phone = {}
-ordered = orders.assign(_created=pd.to_datetime(orders["created_at"])).sort_values(
-    "_created", ascending=False
+orders_by_phone = latest_orders_by_phone(
+    ticket["customer_phone"] for ticket in all_ticket_rows
 )
-for row in ordered.drop_duplicates("customer_phone").to_dict("records"):
-    orders_by_phone[str(row["customer_phone"])] = row
-
-overdue_count = sum(
-    shipped_over_7_days(row)
-    for row in orders.to_dict("records")
-)
+overdue_count = overdue_order_count()
 multiple_ticket_customers = sum(
     count > 1 for count in counts.values()
 )

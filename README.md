@@ -41,10 +41,12 @@ python benchmark.py
 
 ### Support tool
 
-The sample CSVs are expanded to 1,000 orders and 1,000 tickets. Search first matches order ID, phone, or AWB, then shows every order for that phone number newest first. Open-ticket reply text is editable in the web UI. It highlights:
+The sample CSVs are expanded to 1,000 orders and 1,000 tickets. Search by a full phone number, order ID, or AWB, then see every order for that customer newest first. Exact lookups use SQLite indexes rather than loading and scanning the full orders table for each search. Open-ticket reply text is editable in the web UI. It highlights:
 
 - shipped more than 7 days ago and still not delivered;
 - customers with more than one open ticket.
+
+The sample schema has no `shipped_at` timestamp, so the overdue flag uses `created_at` as an explicit proxy. A production version should use the actual shipment timestamp.
 
 The Streamlit dashboard includes open/overdue/repeat-ticket summary metrics, ticket status and flagged-only filters, and paginated ticket cards. Each ticket appears in its own bordered card with the customer message, status, channel, latest order, and any flags; reply editing is in the expandable action area. Search filters tickets by ticket ID, phone, or message text and includes tickets associated with a matching order. “Log reply (demo only)” persists the edited reply in SQLite for audit/demo purposes; it does not send an external email or WhatsApp message.
 
@@ -57,7 +59,7 @@ No provider key was configured for this project run, so real LLM benchmark measu
 | Baseline | Not measured | Not measured | Not measured | Not measured | Not scored |
 | Mine | Not measured | Not measured | Not measured | Not measured | Not scored |
 
-Project verification: **25 automated tests passed**. The Streamlit dashboard was launched and visually checked. These checks do not substitute for the missing provider benchmark or manual answer-quality scoring.
+Project verification: **28 automated tests passed**. The Streamlit dashboard was launched and visually checked. These checks do not substitute for the missing provider benchmark or manual answer-quality scoring.
 
 Cost formula: `(avg input tokens × input price per million + avg output tokens × output price per million) × 1000 / 1,000,000 × INR conversion rate`. Enter the exact provider prices and the actual provider currency conversion used. For a configured OpenAI-compatible model, update this table from the JSON outputs.
 
@@ -72,7 +74,7 @@ Measurement caveat: token counts come from `usage.prompt_tokens` and `usage.comp
 
 ## 100,000-order search
 
-At 100,000 orders (one lakh), loading and linearly filtering CSV rows on every request would become slow. Use SQLite with indexes on `customer_phone`, `order_id`, and `awb`, plus an index on `(customer_phone, created_at DESC)` to return a customer's newest orders quickly. Search by IDs uses indexed lookups; otherwise a fast prefix search or full-text name search can be added.
+At 100,000 orders (one lakh), exact lookups remain fast with SQLite B-tree indexes: `order_id` (primary key), `awb`, and `customer_phone`. The composite index on `(customer_phone, created_at DESC)` returns all of a customer's orders newest first, while `(status, created_at)` supports overdue counts. This avoids scanning every order for each search.
 
 ## Dubai-ready extension
 

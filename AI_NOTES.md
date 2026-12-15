@@ -2,7 +2,7 @@
 
 ## Three places AI output was wrong or sub-optimal
 
-1. **The first cache test used a phrase that was not actually equivalent after normalization.** Before running the suite, I checked the tokenization: the candidate questions produced different keys. I changed the test to compare the same wording with punctuation/case differences, then ran the test suite.
+1. **The initial Part C search did not support its scale claim.** Streamlit loaded and scanned the full orders table, and substring SQL lookups could not use the B-tree indexes. I checked the actual query plans, moved search and dashboard counts to indexed SQLite queries, and added tests that verify index use. I also found that the data generator failed on a second run because `reply_log` already existed; `IF NOT EXISTS` now preserves the local log, verified across regeneration.
 2. **The restyled web page initially interpolated CSS braces through `str.format()`.** It produced a `KeyError: 'font-family'`; escaping the braces and retesting the HTTP response fixed the crash.
 3. **The optimized assistant initially reported zero latency for fixed/cache answers and reused the original provider token counts on cache hits.** Code review showed this would misstate both response time and API usage. I changed timing to `perf_counter()` across the full path, set cache-hit API tokens to zero, and added focused tests.
 

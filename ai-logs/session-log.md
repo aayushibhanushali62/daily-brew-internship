@@ -7,6 +7,7 @@ This file is an activity summary, not a raw event export. A selected transcript 
 - Browser verification caught a CSS interpolation error and a Pandas timestamp type error; both were corrected and tested.
 - The user pointed out missing ticket search and insufficient UI styling. Ticket search/reply logging and separate ticket cards were added after that feedback.
 - Later code review caught zero-latency reporting for fixed/cache paths and carried-over token counts on cache hits; timing and cache accounting were corrected with tests.
-- The current automated suite has 25 passing tests.
+- A follow-up Part C review replaced in-memory order scans with indexed SQLite lookups, added date-based overdue counting, and fixed repeatable sample-data generation.
+- The current automated suite has 28 passing tests.
 - No provider key was configured, so no real LLM benchmark or answer-quality score is claimed.
 - A five-minute demo script is prepared in `DEMO_SCRIPT.md`; no screen recording was made in this session.

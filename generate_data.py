@@ -99,7 +99,7 @@ def write_sqlite():
         )"""
     )
     connection.execute(
-        """CREATE TABLE reply_log (
+        """CREATE TABLE IF NOT EXISTS reply_log (
             reply_id INTEGER PRIMARY KEY AUTOINCREMENT,
             ticket_id TEXT NOT NULL,
             body TEXT NOT NULL,
@@ -117,6 +117,12 @@ def write_sqlite():
     )
     connection.execute(
         "CREATE INDEX idx_orders_phone_created ON orders(customer_phone, created_at DESC)"
+    )
+    connection.execute(
+        "CREATE INDEX idx_orders_status_created ON orders(status, created_at)"
+    )
+    connection.execute(
+        "CREATE INDEX idx_orders_created ON orders(created_at DESC)"
     )
     connection.execute(
         "CREATE INDEX idx_tickets_phone_status ON tickets(customer_phone, status)"
