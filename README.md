@@ -57,7 +57,7 @@ No provider key was configured for this project run, so real LLM benchmark measu
 | Baseline | Not measured | Not measured | Not measured | Not measured | Not scored |
 | Mine | Not measured | Not measured | Not measured | Not measured | Not scored |
 
-Project verification: **18 automated tests passed**. The Streamlit dashboard was launched and visually checked. These checks do not substitute for the missing provider benchmark or manual answer-quality scoring.
+Project verification: **25 automated tests passed**. The Streamlit dashboard was launched and visually checked. These checks do not substitute for the missing provider benchmark or manual answer-quality scoring.
 
 Cost formula: `(avg input tokens × input price per million + avg output tokens × output price per million) × 1000 / 1,000,000 × INR conversion rate`. Enter the exact provider prices and the actual provider currency conversion used. For a configured OpenAI-compatible model, update this table from the JSON outputs.
 
@@ -72,7 +72,7 @@ Measurement caveat: token counts come from `usage.prompt_tokens` and `usage.comp
 
 ## 100,000-order search
 
-With 100 lakh = 100,000 orders, loading and linearly filtering CSV rows on every request would become slow. Use SQLite with indexes on `customer_phone`, `order_id`, and `awb`, plus an index on `(customer_phone, created_at DESC)` to return a customer's newest orders quickly. Search by IDs uses unique/covered lookups; otherwise a fast prefix search or full-text name search can be added.
+At 100,000 orders (one lakh), loading and linearly filtering CSV rows on every request would become slow. Use SQLite with indexes on `customer_phone`, `order_id`, and `awb`, plus an index on `(customer_phone, created_at DESC)` to return a customer's newest orders quickly. Search by IDs uses indexed lookups; otherwise a fast prefix search or full-text name search can be added.
 
 ## Dubai-ready extension
 

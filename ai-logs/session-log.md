@@ -6,5 +6,7 @@ This file is an activity summary, not a raw event export. A selected transcript 
 - The AI created the knowledge base, evaluation set, baseline, BM25-style retrieval, fixed order-status replies, cache, provider interface, SQLite data layer, and Streamlit support dashboard in stages.
 - Browser verification caught a CSS interpolation error and a Pandas timestamp type error; both were corrected and tested.
 - The user pointed out missing ticket search and insufficient UI styling. Ticket search/reply logging and separate ticket cards were added after that feedback.
-- The current automated suite has 18 passing tests.
+- Later code review caught zero-latency reporting for fixed/cache paths and carried-over token counts on cache hits; timing and cache accounting were corrected with tests.
+- The current automated suite has 25 passing tests.
 - No provider key was configured, so no real LLM benchmark or answer-quality score is claimed.
+- A five-minute demo script is prepared in `DEMO_SCRIPT.md`; no screen recording was made in this session.

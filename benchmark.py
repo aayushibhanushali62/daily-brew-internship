@@ -26,11 +26,14 @@ def summarize(rows):
 
 
 def estimate_cost_rupees(rows):
-    input_price = float(os.getenv("LLM_INPUT_PRICE_USD_PER_MILLION", "0") or 0)
-    output_price = float(os.getenv("LLM_OUTPUT_PRICE_USD_PER_MILLION", "0") or 0)
-    usd_to_inr = float(os.getenv("USD_TO_INR", "84") or 84)
-    if not rows:
+    input_price_value = os.getenv("LLM_INPUT_PRICE_USD_PER_MILLION", "").strip()
+    output_price_value = os.getenv("LLM_OUTPUT_PRICE_USD_PER_MILLION", "").strip()
+    usd_to_inr_value = os.getenv("USD_TO_INR", "").strip()
+    if not rows or not input_price_value or not output_price_value or not usd_to_inr_value:
         return None
+    input_price = float(input_price_value)
+    output_price = float(output_price_value)
+    usd_to_inr = float(usd_to_inr_value)
     avg_input = statistics.mean(row["input_tokens"] for row in rows)
     avg_output = statistics.mean(row["output_tokens"] for row in rows)
     usd_per_question = (

@@ -13,7 +13,7 @@ Explain CSV-to-SQLite generation, indexes, and why the tool scales better than r
 Show the 15-question eval set, structured KB, BM25 retrieval, fixed order replies, and cache.
 
 ## 3:30–4:15 — Benchmark
-Show `baseline.py`, `mine.py`, `benchmark.py`, and the actual result table. Explain that only real provider usage is used.
+After running both versions with a configured provider, show `benchmark.py` and the measured README table. Explain the cost formula and which values are provider-reported. Do not present placeholder or mock values as real measurements. If the provider is not configured, state that the benchmark remains incomplete rather than implying results exist.
 
 ## 4:15–5:00 — AI mistake
-Walk through one genuine mistake from `AI_NOTES.md`, the test that caught it, and the corrected implementation.
+Walk through one genuine mistake from `AI_NOTES.md`, how it was noticed, the test or browser check that verified the correction, and the corrected implementation.

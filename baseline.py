@@ -1,6 +1,6 @@
 import glob
-import time
 import json
+import time
 
 from llm import call_llm
 
@@ -25,15 +25,15 @@ KNOWLEDGE BASE:
 
 
 def answer(question):
+    start = time.perf_counter()
     kb = load_kb()
-    start = time.time()
     text, tok_in, tok_out = call_llm(SYSTEM_PROMPT.format(kb=kb), question)
     return {
         "question": question,
         "answer": text,
         "input_tokens": tok_in,
         "output_tokens": tok_out,
-        "latency_s": round(time.time() - start, 3),
+        "latency_s": round(time.perf_counter() - start, 6),
     }
 
 

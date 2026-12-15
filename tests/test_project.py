@@ -6,6 +6,7 @@ import pandas as pd
 import tempfile
 import unittest
 
+import benchmark
 import mine
 import support_tool
 import sys
@@ -15,6 +16,28 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from eval.validate import validate
 from llm import LLMError, call_llm
+
+
+class BenchmarkTests(unittest.TestCase):
+    def test_missing_prices_do_not_report_zero_cost(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertIsNone(benchmark.estimate_cost_rupees([{
+                "input_tokens": 1000,
+                "output_tokens": 500,
+            }]))
+
+    def test_cost_uses_configured_prices_and_exchange_rate(self):
+        prices = {
+            "LLM_INPUT_PRICE_USD_PER_MILLION": "2",
+            "LLM_OUTPUT_PRICE_USD_PER_MILLION": "4",
+            "USD_TO_INR": "80",
+        }
+        with patch.dict(os.environ, prices, clear=True):
+            cost = benchmark.estimate_cost_rupees([{
+                "input_tokens": 1000,
+                "output_tokens": 500,
+            }])
+        self.assertEqual(cost, 320)
 
 
 class BrewBuddyTests(unittest.TestCase):
@@ -45,10 +68,46 @@ class BrewBuddyTests(unittest.TestCase):
         selected_text = " ".join(entry["text"] for entry in selected).lower()
         self.assertIn("12–16 hours", selected_text)
 
+    def test_hinglish_storage_retrieves_storage_entry(self):
+        entries = mine.load_entries()
+        selected = mine.retrieve(
+            "cold brew kitne din chalega khulne ke baad?", entries
+        )
+        self.assertIn("kb-001", {entry["id"] for entry in selected})
+
+    def test_medical_question_uses_safe_fixed_reply_without_llm(self):
+        with patch("mine.call_llm") as provider:
+            result = mine.answer("Can I drink coffee during pregnancy?")
+        provider.assert_not_called()
+        self.assertEqual(result["mode"], "safety")
+        self.assertIn("consult your doctor", result["answer"])
+
+    def test_angry_order_reply_acknowledges_frustration(self):
+        reply = mine.fixed_order_reply(
+            "Your delivery is late and I am very angry. Help me now!"
+        )
+        self.assertIn("sorry", reply.lower())
+        self.assertIn("order number", reply.lower())
+
+    def test_fixed_reply_latency_is_measured(self):
+        with patch("mine.time.perf_counter", side_effect=[1.0, 1.005]):
+            result = mine.answer("Where is my order?")
+        self.assertEqual(result["latency_s"], 0.005)
+
     def test_cache_normalizes_near_duplicate_questions(self):
         cache = mine.AnswerCache()
         cache.set("How long does it last?", {"answer": "7 days"})
         self.assertIsNotNone(cache.get("How long does it last"))
+
+    def test_cache_hit_costs_zero_tokens(self):
+        mine.CACHE._data.clear()
+        with patch("mine.call_llm", return_value=("A reply.", 100, 10)) as provider:
+            first = mine.answer("How do I make cold brew at home?")
+            second = mine.answer("how do I make cold brew at home!")
+        provider.assert_called_once()
+        self.assertEqual(first["mode"], "retrieval")
+        self.assertEqual(second["mode"], "cache")
+        self.assertEqual((second["input_tokens"], second["output_tokens"]), (0, 0))
 
     def test_cache_ignores_punctuation_and_case(self):
         cache = mine.AnswerCache()
